@@ -1,31 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 1460" width="1460" height="1460" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 1580" width="1460" height="1580" font-family="Helvetica, Arial, sans-serif">
 <title>Aansluitschema keukentje</title>
-<rect width="1460" height="1460" fill="#ffffff"/>
+<rect width="1460" height="1580" fill="#ffffff"/>
 <text x="40" y="48" font-size="28" text-anchor="start" fill="#111827" font-weight="bold">Aansluitschema keukentje</text>
-<text x="40" y="76" font-size="15" text-anchor="start" fill="#6b7280" font-weight="normal">Vier kookplaten, elk met een eigen draaiknop (rotary encoder met drukknop) en LED-ringset. De pinnen staan in de echte volgorde van het board.</text>
-<polyline points="40,108 74,108" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
-<text x="82" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">5V</text>
-<polyline points="150,108 184,108" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<text x="192" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">GND</text>
-<polyline points="260,108 294,108" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
-<text x="302" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">3V3</text>
-<polyline points="370,108 404,108" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
-<text x="412" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">Kookplaat 1</text>
-<polyline points="515,108 549,108" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
-<text x="557" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">Kookplaat 2</text>
-<polyline points="660,108 694,108" fill="none" stroke="#7e22ce" stroke-width="3" stroke-linejoin="round"/>
-<text x="702" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">Kookplaat 3</text>
-<polyline points="805,108 839,108" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
-<text x="847" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">Kookplaat 4</text>
-<circle cx="956" cy="108" r="6" fill="#1f2937"/>
-<text x="970" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">stip = verbonden; kruisen zonder stip = niet verbonden</text>
+<text x="40" y="76" font-size="15" text-anchor="start" fill="#6b7280" font-weight="normal">Vier kookplaten, elk met een eigen draaiknop (rotary encoder met drukknop) en LED-ringset, gevoed door een 12V AGM-accu. Pinnen in de echte volgorde van het board.</text>
+<polyline points="40,108 74,108" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
+<text x="82" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">12V</text>
+<polyline points="140,108 174,108" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<text x="182" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">5V</text>
+<polyline points="240,108 274,108" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<text x="282" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">GND</text>
+<polyline points="340,108 374,108" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+<text x="382" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">3V3</text>
+<polyline points="440,108 474,108" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+<text x="482" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">Kookplaat 1</text>
+<polyline points="580,108 614,108" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
+<text x="622" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">Kookplaat 2</text>
+<polyline points="720,108 754,108" fill="none" stroke="#7e22ce" stroke-width="3" stroke-linejoin="round"/>
+<text x="762" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">Kookplaat 3</text>
+<polyline points="860,108 894,108" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
+<text x="902" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">Kookplaat 4</text>
+<circle cx="1006" cy="108" r="6" fill="#1f2937"/>
+<text x="1020" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">stip = verbonden; kruisen zonder stip = niet verbonden</text>
 <polyline points="600,190 565,190" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="585,190 585,326" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="565,190 565,360" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="585" cy="190" r="6" fill="#ea580c"/>
 <circle cx="585" cy="326" r="6" fill="#1d4ed8"/>
 <circle cx="565" cy="360" r="6" fill="#1d4ed8"/>
-<polyline points="340,271 340,1240 1100,1240" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="340,271 340,1340 1100,1340" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="340,632 600,632" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="300,205 520,205 520,326 600,326" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="300,227 490,227 490,360 600,360" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
@@ -51,11 +53,15 @@
 <rect x="577" y="240" width="16" height="44" rx="2" fill="#ffffff" stroke="#374151" stroke-width="2"/>
 <rect x="557" y="268" width="16" height="44" rx="2" fill="#ffffff" stroke="#374151" stroke-width="2"/>
 <text x="560" y="176" font-size="13" text-anchor="end" fill="#ea580c" font-weight="bold">2x 10 kΩ pull-up</text>
-<polyline points="300,802 600,802" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="575,802 575,1160 1080,1160" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="575" cy="802" r="6" fill="#dc2626"/>
-<polyline points="300,880 340,880" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="880" r="6" fill="#1f2937"/>
+<polyline points="600,802 575,802 575,1130 1080,1130" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="250,1190 550,1190" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="250,1270 550,1270" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="690,1190 730,1190" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="690,1270 730,1270" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="890,1190 910,1190 910,1130" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="910" cy="1130" r="6" fill="#dc2626"/>
+<polyline points="890,1270 930,1270 930,1340" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="930" cy="1340" r="6" fill="#1f2937"/>
 <polyline points="800,224 870,224" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="800,258 870,258" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="800,360 870,360" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
@@ -63,8 +69,8 @@
 <circle cx="1100" cy="290" r="6" fill="#1f2937"/>
 <polyline points="1050,330 1100,330" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="1100" cy="330" r="6" fill="#1f2937"/>
-<polyline points="1080,1160 1080,450" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1100,1240 1100,290" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1080,1130 1080,450" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1100,1340 1100,290" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="800,428 940,428 940,495 1130,495" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="1080,450 1130,450" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="1080" cy="450" r="6" fill="#dc2626"/>
@@ -253,35 +259,51 @@
 <circle cx="1255" cy="1035" r="70" fill="none" stroke="#1d4ed8" stroke-width="3" opacity="0.65"/>
 <text x="1338" y="1028" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">Kookplaat 1</text>
 <text x="1338" y="1048" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">93 LEDs</text>
-<rect x="90" y="760" width="210" height="150" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
-<text x="104" y="790" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">18650-module 4-way</text>
-<text x="104" y="812" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">5V, max. 2,2 A</text>
-<text x="104" y="832" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">Schuifje op NORMAL</text>
-<text x="104" y="852" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">3V-uitgang niet gebruiken</text>
-<text x="292" y="807" font-size="13" text-anchor="end" fill="#dc2626" font-weight="bold">5V</text>
-<text x="292" y="885" font-size="13" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
-<rect x="392" y="788" width="62" height="28" rx="3" fill="#ffffff" stroke="#374151" stroke-width="2"/>
-<text x="423" y="807" font-size="13" text-anchor="middle" fill="#111827" font-weight="normal">3 A</text>
-<text x="423" y="778" font-size="13" text-anchor="middle" fill="#111827" font-weight="normal">Zekering</text>
-<rect x="478" y="792" width="70" height="20" fill="#ffffff"/>
-<circle cx="486" cy="802" r="6" fill="#374151"/>
-<circle cx="540" cy="802" r="6" fill="#374151"/>
-<polyline points="486,802 534,780" fill="none" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
-<text x="513" y="768" font-size="13" text-anchor="middle" fill="#111827" font-weight="normal">Schakelaar</text>
-<polyline points="720,1160 720,1193" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="720,1207 720,1240" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="696,1193 744,1193" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round"/>
-<polyline points="696,1207 744,1207" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round"/>
-<circle cx="720" cy="1160" r="6" fill="#dc2626"/>
-<circle cx="720" cy="1240" r="6" fill="#1f2937"/>
-<text x="754" y="1192" font-size="15" text-anchor="start" fill="#111827" font-weight="bold">+</text>
-<text x="772" y="1195" font-size="13" text-anchor="start" fill="#111827" font-weight="normal">Elco 1000 µF, min. 10 V</text>
-<text x="772" y="1213" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">de min aan GND</text>
-<text x="740" y="1150" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">Vanaf hier: elke ring een eigen 5V- en GND-draad</text>
-<text x="40" y="1300" font-size="16" text-anchor="start" fill="#111827" font-weight="bold">Let op</text>
-<text x="40" y="1326" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Encoder: C is meestal het middelste van de 3 pootjes. Bij de drukknop maakt het niet uit welk pootje naar GND gaat.</text>
-<text x="40" y="1350" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Draait een knop verkeerd om? Wissel dan A en B, met de draden of met pin_a en pin_b in kookplaten.yaml.</text>
-<text x="40" y="1374" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• De 10 kΩ-weerstanden gaan naar de 3V3-pin van de ESP32, nooit naar 5V.</text>
-<text x="40" y="1398" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Sluit de data-ingang (DIN) van elke ring aan. Laat de uitgangskabel los en isoleer de draden.</text>
-<text x="40" y="1422" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Zet de hoofdschakelaar uit voordat je de USB-kabel in de ESP32 steekt. Niet getekend: de optionele 74AHCT125 (zie README).</text>
+<rect x="90" y="1160" width="160" height="140" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="104" y="1192" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">AGM-accu</text>
+<text x="104" y="1212" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">12 V, 5-7 Ah</text>
+<text x="240" y="1195" font-size="16" text-anchor="end" fill="#ca8a04" font-weight="bold">+</text>
+<text x="240" y="1275" font-size="16" text-anchor="end" fill="#1f2937" font-weight="bold">−</text>
+<rect x="272" y="1176" width="62" height="28" rx="3" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+<text x="303" y="1195" font-size="13" text-anchor="middle" fill="#111827" font-weight="normal">5 A</text>
+<text x="303" y="1166" font-size="13" text-anchor="middle" fill="#111827" font-weight="normal">Zekering</text>
+<text x="303" y="1224" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">op de + pool</text>
+<rect x="398" y="1180" width="70" height="20" fill="#ffffff"/>
+<circle cx="406" cy="1190" r="6" fill="#374151"/>
+<circle cx="460" cy="1190" r="6" fill="#374151"/>
+<polyline points="406,1190 454,1168" fill="none" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
+<text x="433" y="1156" font-size="13" text-anchor="middle" fill="#111827" font-weight="normal">Schakelaar</text>
+<rect x="550" y="1160" width="140" height="140" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="558" y="1194" font-size="11" text-anchor="start" fill="#ca8a04" font-weight="bold">BAT+</text>
+<text x="558" y="1274" font-size="11" text-anchor="start" fill="#1f2937" font-weight="bold">BAT−</text>
+<text x="682" y="1194" font-size="11" text-anchor="end" fill="#ca8a04" font-weight="bold">OUT+</text>
+<text x="682" y="1274" font-size="11" text-anchor="end" fill="#1f2937" font-weight="bold">OUT−</text>
+<text x="620.0" y="1222" font-size="14" text-anchor="middle" fill="#111827" font-weight="bold">Cut-off</text>
+<text x="620.0" y="1240" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">uit 11,5 V</text>
+<text x="620.0" y="1256" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">aan 12,8 V</text>
+<rect x="730" y="1160" width="160" height="140" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="738" y="1194" font-size="11" text-anchor="start" fill="#ca8a04" font-weight="bold">IN+</text>
+<text x="738" y="1274" font-size="11" text-anchor="start" fill="#1f2937" font-weight="bold">IN−</text>
+<text x="882" y="1194" font-size="11" text-anchor="end" fill="#dc2626" font-weight="bold">5V</text>
+<text x="882" y="1274" font-size="11" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
+<text x="810.0" y="1222" font-size="14" text-anchor="middle" fill="#111827" font-weight="bold">Omvormer</text>
+<text x="810.0" y="1240" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">12 V → 5,0 V</text>
+<text x="810.0" y="1256" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">min. 3 A</text>
+<polyline points="1000,1130 1000,1228" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1000,1242 1000,1340" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="978,1228 1022,1228" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="978,1242 1022,1242" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1000" cy="1130" r="6" fill="#dc2626"/>
+<circle cx="1000" cy="1340" r="6" fill="#1f2937"/>
+<text x="970" y="1226" font-size="15" text-anchor="end" fill="#111827" font-weight="bold">+</text>
+<text x="1014" y="1272" font-size="12" text-anchor="start" fill="#111827" font-weight="normal">Elco</text>
+<text x="1014" y="1288" font-size="12" text-anchor="start" fill="#111827" font-weight="normal">1000 µF</text>
+<text x="1014" y="1304" font-size="11" text-anchor="start" fill="#6b7280" font-weight="normal">min aan GND</text>
+<text x="600" y="1120" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">5V: elke ring een eigen 5V- en GND-draad</text>
+<text x="40" y="1400" font-size="16" text-anchor="start" fill="#111827" font-weight="bold">Let op</text>
+<text x="40" y="1426" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Stel de omvormer eerst in op 5,0-5,1 V en meet dat, vóórdat je de ESP32 en de ringen aansluit.</text>
+<text x="40" y="1450" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Zet de zekering zo dicht mogelijk op de pluspool van de accu. De cut-off zet je op uit 11,5 V en aan 12,8 V.</text>
+<text x="40" y="1474" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Encoder: C is meestal het middelste van de 3 pootjes. Draait een knop verkeerd om? Wissel dan A en B (pin_a en pin_b in kookplaten.yaml).</text>
+<text x="40" y="1498" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• De 10 kΩ-weerstanden gaan naar de 3V3-pin van de ESP32, nooit naar 5V. Data gaat naar DIN van de buitenste ring; de laatste DO blijft los.</text>
+<text x="40" y="1522" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Zet de hoofdschakelaar uit voordat je de USB-kabel in de ESP32 steekt. Niet getekend: de optionele 74AHCT125 (zie README).</text>
 </svg>

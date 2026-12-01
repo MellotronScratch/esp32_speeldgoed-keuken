@@ -3,13 +3,19 @@ Speelgoed keuken met LED-Ring kookplaat, aangestuurd door ESP32
 
 Vier kookplaten met elk zes WS2812B-ringen (93 LEDs) en een eigen draaiknop: een
 rotary encoder met drukknop. Elke klik naar rechts zet de plaat een stapje hoger,
-en de ringen lichten één voor één langzaam op, van binnen naar buiten. Twee klikjes
-is één ring, dus na 12 klikjes staat de plaat op vol. Terugdraaien zet hem lager,
-en de knop indrukken zet hem in één keer uit. Staan alle vier de platen op vol,
-dan loopt er op alle platen tegelijk een lichtgolf van de binnenste naar de
-buitenste ring. Na het aanzetten staan alle platen uit, en een plaat die 30
-minuten niet is aangeraakt gaat vanzelf uit. De firmware is ESPHome en werkt ook
-zonder wifi.
+en de ringen lichten één voor één op, van binnen naar buiten. Twee klikjes is één
+ring, dus na 12 klikjes staat de plaat op vol. Terugdraaien zet hem lager, en de
+knop indrukken zet hem in één keer uit. Na het aanzetten staan alle platen uit, en
+een plaat die 30 minuten niet is aangeraakt gaat vanzelf uit. De firmware is
+ESPHome en werkt ook zonder wifi.
+
+Staan er meerdere platen op vol, dan spelen die een animatie af:
+
+| Platen op vol | Animatie op die platen |
+|---|---|
+| 2 | Spiraal: een lichtpuntje draait rond, ring voor ring van buiten naar binnen, en daarna loopt de plaat vol |
+| 3 | Golf: één ring tegelijk van binnen naar buiten; zodra hij buiten is, start de volgende in het midden |
+| 4 | Looplicht: een golf met staart van binnen naar buiten, op alle vier de platen |
 
 ## Onderdelen
 
@@ -21,9 +27,12 @@ zonder wifi.
 | 4 | Weerstand 330 Ω | In elke datalijn |
 | 2 | Weerstand 10 kΩ | Pull-ups voor encoder 1 (GPIO34 en GPIO35) |
 | 1 | Elco 1000 µF (470 µF of meer kan ook), minstens 10 V | Vangt stroompieken op; aangeraden |
-| 1 | 18650-module 4-way met 4 gelijke cellen | Voedt alles |
+| 1 | AGM-accu 12 V, 5-7 Ah | Voedt alles |
+| 1 | Zekering 5 A met houder | Direct op de pluspool van de accu |
 | 1 | Aan/uit-schakelaar, minstens 3 A | Hoofdschakelaar, echt nodig (zie Voeding) |
-| 1 | Zekering 3 A met houder | Beveiligt de bedrading |
+| 1 | Low voltage cut-off voor 12 V (relaismodule, instelbaar) | Beschermt de accu tegen te diep ontladen |
+| 1 | Omvormer (buck converter) 12 V naar 5 V, minstens 3 A, liever 5 A | Maakt 5 V voor de ringen en de ESP32 |
+| 1 | Slimme lader voor AGM-accu's, 2 A of minder, met onderhoudsstand | Opladen |
 | 0 of 1 | 74AHCT125 of 74HCT125 (DIP-14) | Alleen als de LEDs haperen (zie Datasignaal) |
 
 ## Aansluiten
@@ -31,12 +40,11 @@ zonder wifi.
 ![Aansluitschema](aansluitschema.svg)
 
 ```
- Module 5V ──[zekering 3A]──[schakelaar]──┬─────────► 5V van ring 1, 2, 3 en 4 (elk een eigen draad)
-                                          ├─────────► 5V-pin van de ESP32
-                                          └─[1000µF]─┐ (let op: min van de elco aan GND)
- Module GND ──────────────────────────────┬──────────┘
-                                          ├─────────► GND van ring 1, 2, 3 en 4
-                                          └─────────► GND-pin van de ESP32
+ Accu + ──[zekering 5A]──[schakelaar]── BAT+  cut-off  OUT+ ── IN+  omvormer  5V ──┬──► 5V van ring 1, 2, 3 en 4 (elk een eigen draad)
+ Accu − ─────────────────────────────── BAT−  cut-off  OUT− ── IN−  omvormer GND ─┤──► 5V-pin van de ESP32
+                                                                                  │
+                                                                     [1000µF] tussen 5V en GND (min aan GND)
+                                                                     GND ──► GND van ring 1, 2, 3 en 4 én GND-pin van de ESP32
 
  ESP32 GPIO ──[330Ω]──► DIN van de ring
 
@@ -59,18 +67,18 @@ Bij elke encoder gaan C en één pootje van de drukknop naar GND.
 
 ### Waar je op moet letten
 
-- **Gebruik de 3V-uitgang van de module niet.** De ESP32 krijgt 5V op de 5V-pin, en de weerstanden van 10 kΩ gaan naar de 3V3-pin van de ESP32.
-- **Voed de LEDs niet via de ESP32.** De 5V-stroom gaat rechtstreeks van de module naar de ringen.
-- **Alle GND's moeten verbonden zijn**: module, ESP32, ringen en encoders.
+- **Eerst de omvormer instellen.** Zet de uitgang op 5,0 tot 5,1 V en controleer dat met de multimeter, **voordat** je de ESP32 en de ringen aansluit. Een omvormer die nog op 12 V staat, maakt alles kapot.
+- **Voed de LEDs niet via de ESP32.** De 5V-stroom gaat rechtstreeks van de omvormer naar de ringen.
+- **Alle GND's moeten verbonden zijn**: omvormer, ESP32, ringen en encoders.
 - **Nooit 5V op een encoder of op de 10 kΩ-weerstanden.** Meer dan 3,3 V op een pin kan de ESP32 beschadigen.
 - **Encoder-pootjes:** aan de kant met 3 pootjes zit C (gemeenschappelijk) meestal in het midden. Twijfel je, meet dan met de multimeter: C heeft bij het draaien afwisselend contact met beide andere pootjes. Bij de drukknop maakt het niet uit welk pootje naar GND gaat.
-- **Ring-ingang:** sluit de kabel aan die op de print bij de data-ingang (DIN) zit. Laat de uitgangskabel los en isoleer de draden. Controleer de opdruk op de print, want de draadkleuren verschillen per partij.
-- **Draaddikte:** 0,75 mm² vanaf de module, minstens 0,5 mm² naar elke ring. Soldeer op de 5V/GND-pads; dat is steviger dan via de USB-A-poort.
+- **Ring-ingang:** de datadraad gaat naar **DI/DIN**, nooit naar DO/DOUT. Binnen een plaat gaat de DO van een ring naar de DI van de volgende ring. De DO van de laatste ring blijft los; isoleer hem. Controleer de opdruk op de print, want de draadkleuren verschillen per partij.
+- **Draaddikte:** 0,75 mm² vanaf de accu en de omvormer, minstens 0,5 mm² naar elke ring.
 - **Datadraden:** zo kort mogelijk, liefst onder de 50 cm, en het liefst naast een GND-draad.
 - **Draait een knop de verkeerde kant op?** Wissel dan A en B om, met de draden of door `pin_a` en `pin_b` te wisselen in [kookplaten.yaml](esphome/kookplaten.yaml).
 - **Telt een knop maar bij elke tweede klik?** Zet dan `resolution` in [hob.yaml](esphome/hob.yaml) op 2.
-- **Elco:** plaats hem zo dicht mogelijk bij het punt waar de 5V-draden naar de ringen splitsen. Laat je hem weg, doe dan de starttest extra goed. Valt de ESP32 of de module uit, of knipperen er LEDs, dan moet hij er alsnog in.
-- **USB en module:** zet de hoofdschakelaar uit voordat je de USB-kabel insteekt.
+- **Elco:** plaats hem zo dicht mogelijk bij de 5V- en GND-pin van de ESP32, of bij het punt waar de 5V-draden naar de ringen splitsen. Laat je hem weg, doe dan de starttest extra goed. Valt de ESP32 uit, of knipperen er LEDs, dan moet hij er alsnog in.
+- **USB en omvormer:** zet de hoofdschakelaar uit voordat je de USB-kabel insteekt. Wil je testen met USB, verbind dan alleen de GND van de omvormer met de ESP32, niet de 5V.
 
 ### Waarom deze pins
 
@@ -88,7 +96,7 @@ hij precies op vier ringen.
 
 **Begin zonder.** De chip zit niet in de epoxy, dus je kunt hem later alsnog toevoegen.
 
-Test elke ring vóór het gieten met een volle accu en de echte kabellengte. Twijfel je door flikkeren,
+Test elke ring vóór het gieten met de echte kabellengte. Twijfel je door flikkeren,
 verkeerde kleuren of LEDs die willekeurig aangaan, voeg dan de chip toe. Een 74HCT125 is even goed; een
 74HC125 (zonder T) werkt niet, en de losse 4-kanaals modules met BSS138 zijn vaak te traag voor dit signaal.
 
@@ -102,33 +110,37 @@ pin 14 en 7. De GPIO gaat naar de ingang, de uitgang gaat via 330 Ω naar DIN:
 | 3 | pin 9 | pin 8 |
 | 4 | pin 12 | pin 11 |
 
-## Voeding: de 18650-module
+## Voeding: 12V AGM-accu
 
-De module (4-way) levert 5 V bij **2,2 A**. De firmware verdeelt daarom de stroom: alle platen
-samen blijven onder 1,7 A voor de LEDs, en de helderheid wordt daarop berekend.
+De accu gaat via een zekering, de hoofdschakelaar en een low voltage cut-off naar een omvormer, die er
+5 V van maakt. De firmware houdt alle LEDs samen onder 1,7 A (`LED_BUDGET_MA`), en `BRIGHTNESS` (nu 60%)
+maakt ze nog iets minder fel.
 
-| Opstelling | LEDs | Verbruik LEDs uit (incl. ESP32) | Helderheid | Leeg bij alles uit | Leeg bij alles vol aan |
-|---|---|---|---|---|---|
-| 4 x 93 | 372 | ca. 0,5 A | ca. 14% | ca. 15 uur | ca. 3,5 uur |
+| Situatie | Op 5 V | Aan de 12V-kant | Een AGM van 7 Ah gaat mee |
+|---|---|---|---|
+| Alle platen uit, ESP32 aan | ongeveer 0,5 A | ongeveer 0,27 A | ongeveer 13 uur |
+| Alle platen vol | ongeveer 1,3 A | ongeveer 0,6 A | ongeveer 6 uur |
 
-Dit zijn schattingen, uitgaande van 4 cellen van 3000 mAh en 85% rendement.
+Dit zijn schattingen. Een AGM-accu gebruik je voor een lange levensduur maar tot ongeveer de helft
+leeg, en daar is de tabel op gebaseerd. Aan de 12V-kant is het relais van de cut-off meegerekend.
 
-- **Hoofdschakelaar:** WS2812B-LEDs verbruiken ook stroom als ze uit staan. De automatische uitschakeling van de module werkt alleen onder 30 mA, en de ESP32 alleen zit daar al boven. Zonder schakelaar loopt de accu dus ook leeg als alle knoppen dicht staan.
-- **Schuifje op de module:** zet het op NORMAL. HOLD laat een weerstand warm worden en is hier niet nodig.
+- **Zekering direct op de pluspool.** Een loodaccu kan bij kortsluiting honderden ampère leveren. De zekering van 5 A zit daarom vóór alles, zo dicht mogelijk bij de accu. Isoleer de polen.
+- **Hoofdschakelaar vóór de cut-off.** WS2812B-LEDs en de ESP32 verbruiken ook stroom als alle platen uit staan, en het relais van de cut-off ook. Zonder schakelaar loopt de accu dus leeg.
+- **Cut-off instellen:** zet hem uit op **11,5 V** en weer aan op **12,8 V**. De fabrieksinstelling is 11 V uit en 12,5 V aan. Een halve slag aan het potmetertje is ongeveer 0,4 V (uit) of 0,5 V (aan); draai niet meer dan twee slagen.
+- **Omvormer:** zet de uitgang op 5,0 tot 5,1 V. De ingang moet tot ongeveer 15 V aankunnen, want tijdens het laden komt de accu tot 14,7 V.
 
-**Feller nodig?** Sluit een 5V-adapter van 5 A aan, vervang de zekering door een van 5 A en zet
-`LED_BUDGET_MA` op 3300; dat geeft 30%, de bovengrens van de firmware. Twee modules parallel schakelen
-mag niet; wel kun je elke module een eigen groep ringen geven, met gezamenlijke GND.
+**Feller nodig?** Met een omvormer van 5 A kun je `LED_BUDGET_MA` verhogen tot ongeveer 3300, en
+`BRIGHTNESS` tot `1.0`. Dan worden de platen tot ongeveer 30%, de bovengrens van de firmware. De accu is
+dan wel sneller leeg.
 
-### Veilig omgaan met de accu's
+### Veilig omgaan met de accu
 
 Dit zit in speelgoed voor een kind, dus:
 
-- **Gelijke cellen:** de cellen staan parallel zonder balancering. Gebruik vier cellen van hetzelfde merk en type, even oud en even vol. Een volle en een lege cel samen geeft een grote stroom tussen de cellen.
-- **Polariteit:** een cel verkeerd om plaatsen brandt de module door (staat ook in de specs).
-- **Afsluiten:** zet module en cellen in een dicht, ventilerend vak dat alleen met een schroevendraaier opengaat. Giet ze nooit in epoxy en dek ze niet af met isolatie.
-- **Opladen:** gebruik een gewone 5V-lader, geen snellader (kopers melden dat de laadchip daarvan doorbrandt), en doe het alleen onder toezicht. De module laadt met 0,6-0,8 A, dus vier lege cellen van 3000 mAh duren 15 tot 20 uur.
-- **Zekering:** zet die direct achter de 5V-uitgang, voor het geval van kortsluiting in de bedrading.
+- **Dicht type:** gebruik een AGM-accu; die lekt niet, ook niet als hij omvalt.
+- **Afsluiten:** zet accu, cut-off en omvormer in een dicht vak dat alleen met een schroevendraaier opengaat. Giet ze nooit in epoxy.
+- **Opladen:** gebruik een slimme lader met een AGM-stand en een laadstroom van 2 A of minder, en laad op een plek met wat ventilatie, buiten bereik van je dochter. Een lader voor autoaccu's kan, als hij die standen heeft.
+- **Vol houden:** een loodaccu gaat kapot als hij leeg blijft staan. Laad hem na het spelen op, of laat hem aan de lader hangen in de onderhoudsstand.
 
 ## Firmware installeren
 
@@ -148,7 +160,7 @@ ESPHome haalt het keukendeel dan bij elke build zelf van GitHub (`refresh: 0d`).
 
 ### Bediening vanuit Home Assistant
 
-Home Assistant ziet per plaat een schuifje **Stand Kookplaat N** (0 tot 12). Dat werkt hetzelfde als klikken aan de knop: dezelfde ringen, hetzelfde looplicht en dezelfde stroomgrens. De lampen zelf zijn bewust verborgen, zodat niemand vanuit Home Assistant de helderheid of kleur kan instellen en zo de stroomgrens omzeilt.
+Home Assistant ziet per plaat een schuifje **Stand Kookplaat N** (0 tot 12). Dat werkt hetzelfde als klikken aan de knop: dezelfde ringen, dezelfde animaties en dezelfde stroomgrens. De lampen zelf zijn bewust verborgen, zodat niemand vanuit Home Assistant de helderheid of kleur kan instellen en zo de stroomgrens omzeilt.
 
 ### Via de command line
 
@@ -172,19 +184,23 @@ Wordt het board niet herkend, installeer dan de driver voor de USB-chip (CP2102 
 | Aantal LEDs per kookplaat | `leds_per_hob` in [kookplaten.yaml](esphome/kookplaten.yaml) én `RING_SIZES` in [hob_effect.h](esphome/hob_effect.h) |
 | Aantal klikjes van uit tot vol | `clicks_full` in [kookplaten.yaml](esphome/kookplaten.yaml) |
 | Draairichting van een knop | Wissel `pin_a` en `pin_b` in [kookplaten.yaml](esphome/kookplaten.yaml) |
+| Helderheid | `BRIGHTNESS` (0.0 - 1.0) in [hob_effect.h](esphome/hob_effect.h) |
 | Tempo van de ringen, automatisch uit, stroomgrens | Bovenaan [hob_effect.h](esphome/hob_effect.h) |
 | Kleur | `GREEN_RATIO` in [hob_effect.h](esphome/hob_effect.h) |
-| Looplicht: snelheid en staart | `CHASE_RING_SEC` en `CHASE_TAIL_RINGS` in [hob_effect.h](esphome/hob_effect.h) |
-| Begint de plaat aan de buitenkant? | Zet `DATA_ENTERS_AT_CENTER` op `true` in [hob_effect.h](esphome/hob_effect.h) |
+| Spiraal (2 platen vol) | `SPIRAL_SPIN_SEC`, `SPIRAL_TAIL_LEDS`, `SPIRAL_FILL_SEC` en `SPIRAL_HOLD_SEC` in [hob_effect.h](esphome/hob_effect.h) |
+| Golf (3 platen vol) | `WAVE_RING_SEC` en `WAVE_TAIL_RINGS` in [hob_effect.h](esphome/hob_effect.h) |
+| Looplicht (4 platen vol) | `CHASE_RING_SEC` en `CHASE_TAIL_RINGS` in [hob_effect.h](esphome/hob_effect.h) |
+| Begint de plaat aan de buitenkant? | Zet `DATA_ENTERS_AT_CENTER` om in [hob_effect.h](esphome/hob_effect.h) |
 
 ## Vóór je de epoxy giet
 
 Epoxy kun je niet meer openmaken, dus test eerst alles:
 
-1. **Ringvolgorde.** Draai een knop twee klikjes: de binnenste LED hoort aan te gaan. Begint hij buiten, of lopen de ringen door elkaar, zet dan `DATA_ENTERS_AT_CENTER` om. Welke kant de data binnenkomt kon ik niet uit de specs halen.
-2. **Alles aangesloten testen.** Controleer bij alle vier de platen de draairichting, alle 12 klikjes en de drukknop, ook met een bijna lege accu. Zet ook alle platen op vol: het looplicht moet starten, en stoppen zodra je één knop een klik terugdraait.
-3. **Starttest.** Zet de hoofdschakelaar een paar keer uit en aan, en zet daarna telkens alle platen op vol. De module mag niet uitvallen.
-4. **Warmtetest.** Laat alle platen minstens 30 minuten op vol staan, afgedekt zoals ze straks zitten. Voel of ze warm worden en meet het liefst: blijf ruim onder de 50 °C op het oppervlak.
-5. **Epoxy-proef.** Giet eerst één LED of restje ring in. Dikke lagen kunnen heet worden tijdens het uitharden, dus giet in dunne lagen en volg de instructies van de epoxy.
-6. **Aansluitingen buiten de epoxy.** Houd stekkers bereikbaar, zodat je een plaat kunt loskoppelen.
-7. **Trekontlasting.** Zet de kabels vast, zodat er niet aan de soldeerpunten getrokken kan worden.
+1. **Ringvolgorde.** Draai een knop twee klikjes: de binnenste LED hoort aan te gaan. Begint hij buiten, of lopen de ringen door elkaar, zet dan `DATA_ENTERS_AT_CENTER` om. Bij de huidige bedrading komt de data binnen bij de buitenste ring (`false`).
+2. **Alles aangesloten testen.** Controleer bij alle vier de platen de draairichting, alle 12 klikjes en de drukknop. Zet ook twee, drie en vier platen op vol, en kijk of de juiste animatie start en weer stopt zodra je één knop een klik terugdraait.
+3. **Starttest.** Zet de hoofdschakelaar een paar keer uit en aan, en zet daarna telkens alle platen op vol. De ESP32 mag niet uitvallen of herstarten.
+4. **Cut-off testen.** Controleer met de multimeter bij welke accuspanning het ledje op de cut-off uitgaat, en of hij pas weer aangaat als de accu bijgeladen is.
+5. **Warmtetest.** Laat alle platen minstens 30 minuten op vol staan, afgedekt zoals ze straks zitten. Voel of ze warm worden en meet het liefst: blijf ruim onder de 50 °C op het oppervlak.
+6. **Epoxy-proef.** Giet eerst één LED of restje ring in. Dikke lagen kunnen heet worden tijdens het uitharden, dus giet in dunne lagen en volg de instructies van de epoxy.
+7. **Aansluitingen buiten de epoxy.** Houd stekkers bereikbaar, zodat je een plaat kunt loskoppelen.
+8. **Trekontlasting.** Zet de kabels vast, zodat er niet aan de soldeerpunten getrokken kan worden.
