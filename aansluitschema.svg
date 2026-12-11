@@ -274,21 +274,22 @@
 <polyline points="406,1190 454,1168" fill="none" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
 <text x="433" y="1156" font-size="13" text-anchor="middle" fill="#111827" font-weight="normal">Schakelaar</text>
 <rect x="550" y="1160" width="140" height="140" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
-<text x="558" y="1194" font-size="11" text-anchor="start" fill="#ca8a04" font-weight="bold">BAT+</text>
-<text x="558" y="1274" font-size="11" text-anchor="start" fill="#1f2937" font-weight="bold">BAT−</text>
+<text x="558" y="1194" font-size="11" text-anchor="start" fill="#ca8a04" font-weight="bold">IN+</text>
+<text x="558" y="1274" font-size="11" text-anchor="start" fill="#1f2937" font-weight="bold">IN−</text>
 <text x="682" y="1194" font-size="11" text-anchor="end" fill="#ca8a04" font-weight="bold">OUT+</text>
 <text x="682" y="1274" font-size="11" text-anchor="end" fill="#1f2937" font-weight="bold">OUT−</text>
-<text x="620.0" y="1222" font-size="14" text-anchor="middle" fill="#111827" font-weight="bold">Cut-off</text>
-<text x="620.0" y="1240" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">uit 11,5 V</text>
-<text x="620.0" y="1256" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">aan 12,8 V</text>
+<text x="620.0" y="1212" font-size="14" text-anchor="middle" fill="#111827" font-weight="bold">Cut-off</text>
+<text x="620.0" y="1229" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">XH-M609</text>
+<text x="620.0" y="1243" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">uit 11,5 V</text>
+<text x="620.0" y="1257" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">verschil 1,3 V</text>
 <rect x="730" y="1160" width="160" height="140" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
-<text x="738" y="1194" font-size="11" text-anchor="start" fill="#ca8a04" font-weight="bold">IN+</text>
-<text x="738" y="1274" font-size="11" text-anchor="start" fill="#1f2937" font-weight="bold">IN−</text>
-<text x="882" y="1194" font-size="11" text-anchor="end" fill="#dc2626" font-weight="bold">5V</text>
-<text x="882" y="1274" font-size="11" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
+<text x="738" y="1194" font-size="11" text-anchor="start" fill="#ca8a04" font-weight="bold">rood</text>
+<text x="738" y="1274" font-size="11" text-anchor="start" fill="#1f2937" font-weight="bold">zwart</text>
+<text x="882" y="1194" font-size="11" text-anchor="end" fill="#dc2626" font-weight="bold">geel</text>
+<text x="882" y="1274" font-size="11" text-anchor="end" fill="#1f2937" font-weight="bold">zwart</text>
 <text x="810.0" y="1222" font-size="14" text-anchor="middle" fill="#111827" font-weight="bold">Omvormer</text>
-<text x="810.0" y="1240" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">12 V → 5,0 V</text>
-<text x="810.0" y="1256" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">min. 3 A</text>
+<text x="810.0" y="1240" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">RCNUN 12 V → 5 V</text>
+<text x="810.0" y="1256" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">5 A, vaste uitgang</text>
 <polyline points="1000,1130 1000,1228" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="1000,1242 1000,1340" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="978,1228 1022,1228" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round"/>
@@ -297,12 +298,12 @@
 <circle cx="1000" cy="1340" r="6" fill="#1f2937"/>
 <text x="970" y="1226" font-size="15" text-anchor="end" fill="#111827" font-weight="bold">+</text>
 <text x="1014" y="1272" font-size="12" text-anchor="start" fill="#111827" font-weight="normal">Elco</text>
-<text x="1014" y="1288" font-size="12" text-anchor="start" fill="#111827" font-weight="normal">1000 µF</text>
+<text x="1014" y="1288" font-size="12" text-anchor="start" fill="#111827" font-weight="normal">470 µF</text>
 <text x="1014" y="1304" font-size="11" text-anchor="start" fill="#6b7280" font-weight="normal">min aan GND</text>
 <text x="600" y="1120" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">5V: elke ring een eigen 5V- en GND-draad</text>
 <text x="40" y="1400" font-size="16" text-anchor="start" fill="#111827" font-weight="bold">Let op</text>
-<text x="40" y="1426" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Stel de omvormer eerst in op 5,0-5,1 V en meet dat, vóórdat je de ESP32 en de ringen aansluit.</text>
-<text x="40" y="1450" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Zet de zekering zo dicht mogelijk op de pluspool van de accu. De cut-off zet je op uit 11,5 V en aan 12,8 V.</text>
+<text x="40" y="1426" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Meet eerst of de omvormer 4,9-5,1 V geeft (geel en zwart), vóórdat je de ESP32 en de ringen aansluit.</text>
+<text x="40" y="1450" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Zet de zekering zo dicht mogelijk op de pluspool van de accu. Cut-off: + lang indrukken: 11,5 V; − lang indrukken: 1,3 V.</text>
 <text x="40" y="1474" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Encoder: C is meestal het middelste van de 3 pootjes. Draait een knop verkeerd om? Wissel dan A en B (pin_a en pin_b in kookplaten.yaml).</text>
 <text x="40" y="1498" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• De 10 kΩ-weerstanden gaan naar de 3V3-pin van de ESP32, nooit naar 5V. Data gaat naar DIN van de buitenste ring; de laatste DO blijft los.</text>
 <text x="40" y="1522" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Zet de hoofdschakelaar uit voordat je de USB-kabel in de ESP32 steekt. Niet getekend: de optionele 74AHCT125 (zie README).</text>

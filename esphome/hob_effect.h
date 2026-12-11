@@ -20,8 +20,8 @@ static const float RING_FADE_IN_SEC = 0.8f;   // zo lang doet één ring over aa
 static const float RING_FADE_OUT_SEC = 0.5f;  // zo lang doet één ring over uitgaan
 static const uint32_t AUTO_OFF_MS = 30UL * 60UL * 1000UL;  // 30 minuten
 
-// Stroom voor alle LEDs samen, op 5 V. 1700 mA is zuinig voor de accu en past ruim
-// binnen een omvormer van 3 A. Met een omvormer van 5 A mag dit tot ongeveer 3300.
+// Stroom voor alle LEDs samen, op 5 V. 1700 mA is zuinig voor de accu. De omvormer
+// kan 5 A, dus dit mag tot ongeveer 3300 (dan is de accu wel sneller leeg).
 static const float LED_BUDGET_MA = 1700.0f;
 // Bovengrens voor de helderheid (0.0 - 1.0), om warmte in de epoxy te beperken.
 static const float MAX_LEVEL = 0.30f;

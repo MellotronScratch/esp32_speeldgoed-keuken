@@ -26,12 +26,12 @@ Staan er meerdere platen op vol, dan spelen die een animatie af:
 | 4 | Rotary encoder met drukknop (EC11-type: 3 pootjes aan de ene kant, 2 aan de andere) | De knoppen |
 | 4 | Weerstand 330 Ω | In elke datalijn |
 | 2 | Weerstand 10 kΩ | Pull-ups voor encoder 1 (GPIO34 en GPIO35) |
-| 1 | Elco 1000 µF (470 µF of meer kan ook), minstens 10 V | Vangt stroompieken op; aangeraden |
+| 1 | Elco 470 µF, minstens 10 V | Vangt stroompieken op bij de ESP32; aangeraden |
 | 1 | AGM-accu 12 V, 5-7 Ah | Voedt alles |
 | 1 | Zekering 5 A met houder | Direct op de pluspool van de accu |
 | 1 | Aan/uit-schakelaar, minstens 3 A | Hoofdschakelaar, echt nodig (zie Voeding) |
-| 1 | Low voltage cut-off voor 12 V (relaismodule, instelbaar) | Beschermt de accu tegen te diep ontladen |
-| 1 | Omvormer (buck converter) 12 V naar 5 V, minstens 3 A, liever 5 A | Maakt 5 V voor de ringen en de ESP32 |
+| 1 | Low voltage cut-off XH-M609 (met display, 12-36 V) | Beschermt de accu tegen te diep ontladen |
+| 1 | Omvormer RCNUN 12V/24V naar 5V, 5 A (vaste uitgang, ingegoten) | Maakt 5 V voor de ringen en de ESP32 |
 | 1 | Slimme lader voor AGM-accu's, 2 A of minder, met onderhoudsstand | Opladen |
 | 0 of 1 | 74AHCT125 of 74HCT125 (DIP-14) | Alleen als de LEDs haperen (zie Datasignaal) |
 
@@ -40,10 +40,10 @@ Staan er meerdere platen op vol, dan spelen die een animatie af:
 ![Aansluitschema](aansluitschema.svg)
 
 ```
- Accu + ──[zekering 5A]──[schakelaar]── BAT+  cut-off  OUT+ ── IN+  omvormer  5V ──┬──► 5V van ring 1, 2, 3 en 4 (elk een eigen draad)
- Accu − ─────────────────────────────── BAT−  cut-off  OUT− ── IN−  omvormer GND ─┤──► 5V-pin van de ESP32
+ Accu + ──[zekering 5A]──[schakelaar]── IN+  cut-off  OUT+ ── rood   omvormer geel  ──┬──► 5V van ring 1, 2, 3 en 4 (elk een eigen draad)
+ Accu − ─────────────────────────────── IN−  cut-off  OUT− ── zwart  omvormer zwart ─┤──► 5V-pin van de ESP32
                                                                                   │
-                                                                     [1000µF] tussen 5V en GND (min aan GND)
+                                                                     [470µF] tussen 5V en GND (min aan GND)
                                                                      GND ──► GND van ring 1, 2, 3 en 4 én GND-pin van de ESP32
 
  ESP32 GPIO ──[330Ω]──► DIN van de ring
@@ -67,7 +67,7 @@ Bij elke encoder gaan C en één pootje van de drukknop naar GND.
 
 ### Waar je op moet letten
 
-- **Eerst de omvormer instellen.** Zet de uitgang op 5,0 tot 5,1 V en controleer dat met de multimeter, **voordat** je de ESP32 en de ringen aansluit. Een omvormer die nog op 12 V staat, maakt alles kapot.
+- **Eerst de omvormer meten.** De uitgang staat vast op 5 V. Meet toch met de multimeter tussen de gele en de zwarte uitgangsdraad dat hij 4,9 tot 5,1 V geeft, **voordat** je de ESP32 en de ringen aansluit. Rood en zwart aan de ingang, geel en zwart aan de uitgang: verwissel ze niet.
 - **Voed de LEDs niet via de ESP32.** De 5V-stroom gaat rechtstreeks van de omvormer naar de ringen.
 - **Alle GND's moeten verbonden zijn**: omvormer, ESP32, ringen en encoders.
 - **Nooit 5V op een encoder of op de 10 kΩ-weerstanden.** Meer dan 3,3 V op een pin kan de ESP32 beschadigen.
@@ -126,10 +126,11 @@ leeg, en daar is de tabel op gebaseerd. Aan de 12V-kant is het relais van de cut
 
 - **Zekering direct op de pluspool.** Een loodaccu kan bij kortsluiting honderden ampère leveren. De zekering van 5 A zit daarom vóór alles, zo dicht mogelijk bij de accu. Isoleer de polen.
 - **Hoofdschakelaar vóór de cut-off.** WS2812B-LEDs en de ESP32 verbruiken ook stroom als alle platen uit staan, en het relais van de cut-off ook. Zonder schakelaar loopt de accu dus leeg.
-- **Cut-off instellen:** zet hem uit op **11,5 V** en weer aan op **12,8 V**. De fabrieksinstelling is 11 V uit en 12,5 V aan. Een halve slag aan het potmetertje is ongeveer 0,4 V (uit) of 0,5 V (aan); draai niet meer dan twee slagen.
-- **Omvormer:** zet de uitgang op 5,0 tot 5,1 V. De ingang moet tot ongeveer 15 V aankunnen, want tijdens het laden komt de accu tot 14,7 V.
+- **Cut-off (XH-M609) instellen:** het display laat de accuspanning zien. Houd **+** lang ingedrukt en stel de uitschakelspanning in op **11,5 V**. Houd **−** lang ingedrukt en stel het verschil in op **1,3 V**: dan gaat hij pas weer aan op 12,8 V, dus als de accu echt bijgeladen is. Kort drukken laat de ingestelde waarde zien. Klopt het display niet met je multimeter, dan kun je het kalibreren (zie de handleiding van het module). De vertraging bij het aangaan mag op 0 blijven.
+- **Ook als de cut-off uit is, verbruikt het display nog een beetje stroom.** Zet dus altijd de hoofdschakelaar uit.
+- **Omvormer:** de RCNUN geeft vast 5 V (±2%) en kan 5 A. De ingang mag 8-36 V zijn, dus ook de 14,7 V tijdens het laden kan hij aan. De twee zwarte draden zijn intern verbonden; dat is goed, want de GND moet toch gemeenschappelijk zijn.
 
-**Feller nodig?** Met een omvormer van 5 A kun je `LED_BUDGET_MA` verhogen tot ongeveer 3300, en
+**Feller nodig?** De omvormer kan 5 A, dus je kunt `LED_BUDGET_MA` verhogen tot ongeveer 3300, en
 `BRIGHTNESS` tot `1.0`. Dan worden de platen tot ongeveer 30%, de bovengrens van de firmware. De accu is
 dan wel sneller leeg.
 
