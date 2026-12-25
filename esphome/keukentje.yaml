@@ -16,18 +16,18 @@ logger:
 
 api:
   encryption:
-    key: !secret api_key
+    key: !secret keukentje__api_key
 
 ota:
   - platform: esphome
-    password: !secret ota_password
+    password: !secret keukentje__ota_password
 
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
   ap:
     ssid: Keukentje-Setup
-    password: !secret ap_password
+    password: !secret keukentje__ap_password
 
 captive_portal:
 
