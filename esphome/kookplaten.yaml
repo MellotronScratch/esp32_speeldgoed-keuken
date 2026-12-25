@@ -1,4 +1,4 @@
-# Het keukendeel: vier kookplaten met elk een LED-ringset en een rotary encoder.
+# Het keukendeel: vier kookplaten met elk een LED-ringset en een potmeter als draaiknop.
 # Wifi, api en ota staan hier bewust niet in: die regel je in je eigen apparaatbestand
 # (keukentje.yaml voor de command line, home-assistant.yaml voor de Device Builder).
 
@@ -6,8 +6,8 @@ substitutions:
   # Aantal LEDs per kookplaat: 93 = 1+8+12+16+24+32.
   # Andere ringen? Pas dit getal én RING_SIZES in hob_effect.h aan.
   leds_per_hob: "93"
-  # Aantal klikjes van uit tot vol: 6 ringen x 2 klikjes per ring.
-  clicks_full: "12"
+  # Aantal standen van uit tot vol: 6 ringen x 2 standen per ring.
+  steps_full: "12"
 
 esphome:
   includes:
@@ -30,12 +30,15 @@ wifi:
   power_save_mode: none
 
 # Pinkeuze:
+# - De potmeters moeten op ADC1 (GPIO32-39), want ADC2 werkt niet als wifi aan staat.
+#   GPIO36 (VP), 39 (VN), 34 en 35 kunnen alleen lezen, dus die zijn hier precies goed voor.
+# - De schakelaars zitten op GPIO32, 33, 25 en 26: die hebben een ingebouwde pull-up,
+#   dus er zijn geen weerstanden nodig.
 # - Geen strapping-pins (0, 2, 5, 12, 15).
-# - GPIO34 en GPIO35 hebben geen ingebouwde pull-up: daarom "pullup: false" en
-#   op de print een weerstand van 10 kOhm naar 3V3.
-# - Draait een knop de verkeerde kant op? Wissel dan pin_a en pin_b.
+# - Gaat een plaat aan als je de knop dichtdraait? Wissel dan de twee buitenste
+#   pootjes van die potmeter (3V3 en GND).
 packages:
-  hob_0: !include { file: hob.yaml, vars: { index: "0", name: "Kookplaat 1", pin_a: GPIO34, pin_b: GPIO35, pullup: "false", button_pin: GPIO32, data_pin: GPIO16, leds: "${leds_per_hob}", clicks_full: "${clicks_full}" } }
-  hob_1: !include { file: hob.yaml, vars: { index: "1", name: "Kookplaat 2", pin_a: GPIO33, pin_b: GPIO25, pullup: "true", button_pin: GPIO26, data_pin: GPIO17, leds: "${leds_per_hob}", clicks_full: "${clicks_full}" } }
-  hob_2: !include { file: hob.yaml, vars: { index: "2", name: "Kookplaat 3", pin_a: GPIO27, pin_b: GPIO14, pullup: "true", button_pin: GPIO13, data_pin: GPIO18, leds: "${leds_per_hob}", clicks_full: "${clicks_full}" } }
-  hob_3: !include { file: hob.yaml, vars: { index: "3", name: "Kookplaat 4", pin_a: GPIO23, pin_b: GPIO22, pullup: "true", button_pin: GPIO21, data_pin: GPIO19, leds: "${leds_per_hob}", clicks_full: "${clicks_full}" } }
+  hob_0: !include { file: hob.yaml, vars: { index: "0", name: "Kookplaat 1", switch_pin: GPIO32, pot_pin: GPIO36, data_pin: GPIO16, leds: "${leds_per_hob}", steps_full: "${steps_full}" } }
+  hob_1: !include { file: hob.yaml, vars: { index: "1", name: "Kookplaat 2", switch_pin: GPIO33, pot_pin: GPIO39, data_pin: GPIO17, leds: "${leds_per_hob}", steps_full: "${steps_full}" } }
+  hob_2: !include { file: hob.yaml, vars: { index: "2", name: "Kookplaat 3", switch_pin: GPIO25, pot_pin: GPIO34, data_pin: GPIO18, leds: "${leds_per_hob}", steps_full: "${steps_full}" } }
+  hob_3: !include { file: hob.yaml, vars: { index: "3", name: "Kookplaat 4", switch_pin: GPIO26, pot_pin: GPIO35, data_pin: GPIO19, leds: "${leds_per_hob}", steps_full: "${steps_full}" } }

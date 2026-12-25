@@ -2,7 +2,7 @@
 <title>Aansluitschema keukentje</title>
 <rect width="1460" height="1580" fill="#ffffff"/>
 <text x="40" y="48" font-size="28" text-anchor="start" fill="#111827" font-weight="bold">Aansluitschema keukentje</text>
-<text x="40" y="76" font-size="15" text-anchor="start" fill="#6b7280" font-weight="normal">Vier kookplaten, elk met een eigen draaiknop (rotary encoder met drukknop) en LED-ringset, gevoed door een 12V AGM-accu. Pinnen in de echte volgorde van het board.</text>
+<text x="40" y="76" font-size="15" text-anchor="start" fill="#6b7280" font-weight="normal">Vier kookplaten, elk met een eigen draaiknop (potmeter B10K met schakelaar) en LED-ringset, gevoed door een 12V AGM-accu. Pinnen in de echte volgorde van het board.</text>
 <polyline points="40,108 74,108" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
 <text x="82" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">12V</text>
 <polyline points="140,108 174,108" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
@@ -21,38 +21,42 @@
 <text x="902" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">Kookplaat 4</text>
 <circle cx="1006" cy="108" r="6" fill="#1f2937"/>
 <text x="1020" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">stip = verbonden; kruisen zonder stip = niet verbonden</text>
-<polyline points="600,190 565,190" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="585,190 585,326" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="565,190 565,360" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="585" cy="190" r="6" fill="#ea580c"/>
-<circle cx="585" cy="326" r="6" fill="#1d4ed8"/>
-<circle cx="565" cy="360" r="6" fill="#1d4ed8"/>
-<polyline points="340,271 340,1340 1100,1340" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="340,632 600,632" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,205 520,205 520,326 600,326" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,227 490,227 490,360 600,360" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,249 460,249 460,394 600,394" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,271 340,271" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="271" r="6" fill="#1f2937"/>
-<polyline points="300,293 340,293" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="293" r="6" fill="#1f2937"/>
-<polyline points="300,425 520,425 520,428 600,428" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,447 490,447 490,462 600,462" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,469 460,469 460,496 600,496" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,491 340,491" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="491" r="6" fill="#1f2937"/>
-<polyline points="300,513 340,513" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="513" r="6" fill="#1f2937"/>
-<polyline points="300,566 460,566 460,530 600,530" fill="none" stroke="#7e22ce" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,588 490,588 490,564 600,564" fill="none" stroke="#7e22ce" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,610 520,610 520,666 600,666" fill="none" stroke="#7e22ce" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,632 340,632" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="632" r="6" fill="#1f2937"/>
-<polyline points="300,654 340,654" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="654" r="6" fill="#1f2937"/>
-<rect x="577" y="240" width="16" height="44" rx="2" fill="#ffffff" stroke="#374151" stroke-width="2"/>
-<rect x="557" y="268" width="16" height="44" rx="2" fill="#ffffff" stroke="#374151" stroke-width="2"/>
-<text x="560" y="176" font-size="13" text-anchor="end" fill="#ea580c" font-weight="bold">2x 10 kΩ pull-up</text>
+<polyline points="600,190 318,190 318,180 318,630" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="340,224 340,1340 1100,1340" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="600,632 560,632 560,760 340,760" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="340" cy="760" r="6" fill="#1f2937"/>
+<polyline points="300,180 318,180" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="318" cy="180" r="6" fill="#ea580c"/>
+<polyline points="300,202 530,202 530,258 600,258" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,224 340,224" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="340" cy="224" r="6" fill="#1f2937"/>
+<polyline points="300,246 430,246 430,394 600,394" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,268 340,268" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="340" cy="268" r="6" fill="#1f2937"/>
+<polyline points="300,330 318,330" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="318" cy="330" r="6" fill="#ea580c"/>
+<polyline points="300,352 505,352 505,292 600,292" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,374 340,374" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="340" cy="374" r="6" fill="#1f2937"/>
+<polyline points="300,396 405,396 405,428 600,428" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,418 340,418" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="340" cy="418" r="6" fill="#1f2937"/>
+<polyline points="300,480 318,480" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="318" cy="480" r="6" fill="#ea580c"/>
+<polyline points="300,502 480,502 480,326 600,326" fill="none" stroke="#7e22ce" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,524 340,524" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="340" cy="524" r="6" fill="#1f2937"/>
+<polyline points="300,546 380,546 380,462 600,462" fill="none" stroke="#7e22ce" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,568 340,568" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="340" cy="568" r="6" fill="#1f2937"/>
+<polyline points="300,630 318,630" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="318" cy="630" r="6" fill="#ea580c"/>
+<polyline points="300,652 455,652 455,360 600,360" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,674 340,674" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="340" cy="674" r="6" fill="#1f2937"/>
+<polyline points="300,696 360,696 360,496 600,496" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,718 340,718" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="340" cy="718" r="6" fill="#1f2937"/>
 <polyline points="600,802 575,802 575,1130 1080,1130" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="250,1190 550,1190" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="250,1270 550,1270" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
@@ -62,15 +66,8 @@
 <circle cx="910" cy="1130" r="6" fill="#dc2626"/>
 <polyline points="890,1270 930,1270 930,1340" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="930" cy="1340" r="6" fill="#1f2937"/>
-<polyline points="800,224 870,224" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="800,258 870,258" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="800,360 870,360" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1050,290 1100,290" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="1100" cy="290" r="6" fill="#1f2937"/>
-<polyline points="1050,330 1100,330" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="1100" cy="330" r="6" fill="#1f2937"/>
 <polyline points="1080,1130 1080,450" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1100,1340 1100,290" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1100,1340 1100,540" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="800,428 940,428 940,495 1130,495" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="1080,450 1130,450" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="1080" cy="450" r="6" fill="#dc2626"/>
@@ -106,32 +103,32 @@
 <text x="614" y="195" font-size="13" text-anchor="start" fill="#ea580c" font-weight="bold">3V3</text>
 <circle cx="600" cy="224" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
 <text x="614" y="229" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">EN</text>
-<circle cx="600" cy="258" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
-<text x="614" y="263" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">VP</text>
-<circle cx="600" cy="292" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
-<text x="614" y="297" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">VN</text>
-<circle cx="600" cy="326" r="5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"/>
-<text x="614" y="331" font-size="13" text-anchor="start" fill="#1d4ed8" font-weight="bold">IO34</text>
-<circle cx="600" cy="360" r="5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"/>
-<text x="614" y="365" font-size="13" text-anchor="start" fill="#1d4ed8" font-weight="bold">IO35</text>
+<circle cx="600" cy="258" r="5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"/>
+<text x="614" y="263" font-size="13" text-anchor="start" fill="#1d4ed8" font-weight="bold">VP</text>
+<circle cx="600" cy="292" r="5" fill="#15803d" stroke="#15803d" stroke-width="2"/>
+<text x="614" y="297" font-size="13" text-anchor="start" fill="#15803d" font-weight="bold">VN</text>
+<circle cx="600" cy="326" r="5" fill="#7e22ce" stroke="#7e22ce" stroke-width="2"/>
+<text x="614" y="331" font-size="13" text-anchor="start" fill="#7e22ce" font-weight="bold">IO34</text>
+<circle cx="600" cy="360" r="5" fill="#0e7490" stroke="#0e7490" stroke-width="2"/>
+<text x="614" y="365" font-size="13" text-anchor="start" fill="#0e7490" font-weight="bold">IO35</text>
 <circle cx="600" cy="394" r="5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"/>
 <text x="614" y="399" font-size="13" text-anchor="start" fill="#1d4ed8" font-weight="bold">IO32</text>
 <circle cx="600" cy="428" r="5" fill="#15803d" stroke="#15803d" stroke-width="2"/>
 <text x="614" y="433" font-size="13" text-anchor="start" fill="#15803d" font-weight="bold">IO33</text>
-<circle cx="600" cy="462" r="5" fill="#15803d" stroke="#15803d" stroke-width="2"/>
-<text x="614" y="467" font-size="13" text-anchor="start" fill="#15803d" font-weight="bold">IO25</text>
-<circle cx="600" cy="496" r="5" fill="#15803d" stroke="#15803d" stroke-width="2"/>
-<text x="614" y="501" font-size="13" text-anchor="start" fill="#15803d" font-weight="bold">IO26</text>
-<circle cx="600" cy="530" r="5" fill="#7e22ce" stroke="#7e22ce" stroke-width="2"/>
-<text x="614" y="535" font-size="13" text-anchor="start" fill="#7e22ce" font-weight="bold">IO27</text>
-<circle cx="600" cy="564" r="5" fill="#7e22ce" stroke="#7e22ce" stroke-width="2"/>
-<text x="614" y="569" font-size="13" text-anchor="start" fill="#7e22ce" font-weight="bold">IO14</text>
+<circle cx="600" cy="462" r="5" fill="#7e22ce" stroke="#7e22ce" stroke-width="2"/>
+<text x="614" y="467" font-size="13" text-anchor="start" fill="#7e22ce" font-weight="bold">IO25</text>
+<circle cx="600" cy="496" r="5" fill="#0e7490" stroke="#0e7490" stroke-width="2"/>
+<text x="614" y="501" font-size="13" text-anchor="start" fill="#0e7490" font-weight="bold">IO26</text>
+<circle cx="600" cy="530" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+<text x="614" y="535" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">IO27</text>
+<circle cx="600" cy="564" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+<text x="614" y="569" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">IO14</text>
 <circle cx="600" cy="598" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
 <text x="614" y="603" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">IO12</text>
 <circle cx="600" cy="632" r="5" fill="#1f2937" stroke="#1f2937" stroke-width="2"/>
 <text x="614" y="637" font-size="13" text-anchor="start" fill="#1f2937" font-weight="bold">GND</text>
-<circle cx="600" cy="666" r="5" fill="#7e22ce" stroke="#7e22ce" stroke-width="2"/>
-<text x="614" y="671" font-size="13" text-anchor="start" fill="#7e22ce" font-weight="bold">IO13</text>
+<circle cx="600" cy="666" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+<text x="614" y="671" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">IO13</text>
 <circle cx="600" cy="700" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
 <text x="614" y="705" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">SD2</text>
 <circle cx="600" cy="734" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
@@ -142,16 +139,16 @@
 <text x="614" y="807" font-size="13" text-anchor="start" fill="#dc2626" font-weight="bold">5V</text>
 <circle cx="800" cy="190" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
 <text x="786" y="195" font-size="13" text-anchor="end" fill="#6b7280" font-weight="normal">GND</text>
-<circle cx="800" cy="224" r="5" fill="#0e7490" stroke="#0e7490" stroke-width="2"/>
-<text x="786" y="229" font-size="13" text-anchor="end" fill="#0e7490" font-weight="bold">IO23</text>
-<circle cx="800" cy="258" r="5" fill="#0e7490" stroke="#0e7490" stroke-width="2"/>
-<text x="786" y="263" font-size="13" text-anchor="end" fill="#0e7490" font-weight="bold">IO22</text>
+<circle cx="800" cy="224" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+<text x="786" y="229" font-size="13" text-anchor="end" fill="#6b7280" font-weight="normal">IO23</text>
+<circle cx="800" cy="258" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+<text x="786" y="263" font-size="13" text-anchor="end" fill="#6b7280" font-weight="normal">IO22</text>
 <circle cx="800" cy="292" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
 <text x="786" y="297" font-size="13" text-anchor="end" fill="#6b7280" font-weight="normal">TXD0</text>
 <circle cx="800" cy="326" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
 <text x="786" y="331" font-size="13" text-anchor="end" fill="#6b7280" font-weight="normal">RXD0</text>
-<circle cx="800" cy="360" r="5" fill="#0e7490" stroke="#0e7490" stroke-width="2"/>
-<text x="786" y="365" font-size="13" text-anchor="end" fill="#0e7490" font-weight="bold">IO21</text>
+<circle cx="800" cy="360" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+<text x="786" y="365" font-size="13" text-anchor="end" fill="#6b7280" font-weight="normal">IO21</text>
 <circle cx="800" cy="394" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
 <text x="786" y="399" font-size="13" text-anchor="end" fill="#6b7280" font-weight="normal">–</text>
 <circle cx="800" cy="428" r="5" fill="#0e7490" stroke="#0e7490" stroke-width="2"/>
@@ -178,39 +175,42 @@
 <text x="786" y="773" font-size="13" text-anchor="end" fill="#6b7280" font-weight="normal">SD0</text>
 <circle cx="800" cy="802" r="5" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
 <text x="786" y="807" font-size="13" text-anchor="end" fill="#6b7280" font-weight="normal">CLK</text>
-<rect x="90" y="180" width="210" height="130" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
-<text x="104" y="210" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">Encoder kookplaat 1</text>
-<text x="104" y="232" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">met drukknop</text>
-<text x="292" y="209" font-size="12" text-anchor="end" fill="#1d4ed8" font-weight="bold">A</text>
-<text x="292" y="231" font-size="12" text-anchor="end" fill="#1d4ed8" font-weight="bold">B</text>
-<text x="292" y="253" font-size="12" text-anchor="end" fill="#1d4ed8" font-weight="bold">knop</text>
-<text x="292" y="275" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">C</text>
-<text x="292" y="297" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">knop</text>
-<rect x="90" y="400" width="210" height="130" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
-<text x="104" y="430" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">Encoder kookplaat 2</text>
-<text x="104" y="452" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">met drukknop</text>
-<text x="292" y="429" font-size="12" text-anchor="end" fill="#15803d" font-weight="bold">A</text>
-<text x="292" y="451" font-size="12" text-anchor="end" fill="#15803d" font-weight="bold">B</text>
-<text x="292" y="473" font-size="12" text-anchor="end" fill="#15803d" font-weight="bold">knop</text>
-<text x="292" y="495" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">C</text>
-<text x="292" y="517" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">knop</text>
-<rect x="90" y="541" width="210" height="130" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
-<text x="104" y="571" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">Encoder kookplaat 3</text>
-<text x="104" y="593" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">met drukknop</text>
-<text x="292" y="570" font-size="12" text-anchor="end" fill="#7e22ce" font-weight="bold">A</text>
-<text x="292" y="592" font-size="12" text-anchor="end" fill="#7e22ce" font-weight="bold">B</text>
-<text x="292" y="614" font-size="12" text-anchor="end" fill="#7e22ce" font-weight="bold">knop</text>
-<text x="292" y="636" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">C</text>
-<text x="292" y="658" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">knop</text>
-<rect x="870" y="196" width="180" height="194" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
-<text x="880" y="228" font-size="12" text-anchor="start" fill="#0e7490" font-weight="bold">A</text>
-<text x="880" y="262" font-size="12" text-anchor="start" fill="#0e7490" font-weight="bold">B</text>
-<text x="880" y="364" font-size="12" text-anchor="start" fill="#0e7490" font-weight="bold">knop</text>
-<text x="1040" y="294" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">C</text>
-<text x="1040" y="334" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">knop</text>
-<text x="960.0" y="300" font-size="14" text-anchor="middle" fill="#111827" font-weight="bold">Encoder</text>
-<text x="960.0" y="318" font-size="14" text-anchor="middle" fill="#111827" font-weight="bold">kookplaat 4</text>
-<text x="960.0" y="338" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">met drukknop</text>
+<rect x="90" y="150" width="210" height="140" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="104" y="180" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">Potmeter kookplaat 1</text>
+<text x="104" y="200" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">B10K met schakelaar</text>
+<text x="104" y="270" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">100 nF: loper – GND</text>
+<text x="292" y="184" font-size="12" text-anchor="end" fill="#ea580c" font-weight="bold">3V3</text>
+<text x="292" y="206" font-size="12" text-anchor="end" fill="#1d4ed8" font-weight="bold">loper</text>
+<text x="292" y="228" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
+<text x="292" y="250" font-size="12" text-anchor="end" fill="#1d4ed8" font-weight="bold">schakelaar</text>
+<text x="292" y="272" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">schakelaar</text>
+<rect x="90" y="300" width="210" height="140" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="104" y="330" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">Potmeter kookplaat 2</text>
+<text x="104" y="350" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">B10K met schakelaar</text>
+<text x="104" y="420" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">100 nF: loper – GND</text>
+<text x="292" y="334" font-size="12" text-anchor="end" fill="#ea580c" font-weight="bold">3V3</text>
+<text x="292" y="356" font-size="12" text-anchor="end" fill="#15803d" font-weight="bold">loper</text>
+<text x="292" y="378" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
+<text x="292" y="400" font-size="12" text-anchor="end" fill="#15803d" font-weight="bold">schakelaar</text>
+<text x="292" y="422" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">schakelaar</text>
+<rect x="90" y="450" width="210" height="140" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="104" y="480" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">Potmeter kookplaat 3</text>
+<text x="104" y="500" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">B10K met schakelaar</text>
+<text x="104" y="570" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">100 nF: loper – GND</text>
+<text x="292" y="484" font-size="12" text-anchor="end" fill="#ea580c" font-weight="bold">3V3</text>
+<text x="292" y="506" font-size="12" text-anchor="end" fill="#7e22ce" font-weight="bold">loper</text>
+<text x="292" y="528" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
+<text x="292" y="550" font-size="12" text-anchor="end" fill="#7e22ce" font-weight="bold">schakelaar</text>
+<text x="292" y="572" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">schakelaar</text>
+<rect x="90" y="600" width="210" height="140" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="104" y="630" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">Potmeter kookplaat 4</text>
+<text x="104" y="650" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">B10K met schakelaar</text>
+<text x="104" y="720" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">100 nF: loper – GND</text>
+<text x="292" y="634" font-size="12" text-anchor="end" fill="#ea580c" font-weight="bold">3V3</text>
+<text x="292" y="656" font-size="12" text-anchor="end" fill="#0e7490" font-weight="bold">loper</text>
+<text x="292" y="678" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
+<text x="292" y="700" font-size="12" text-anchor="end" fill="#0e7490" font-weight="bold">schakelaar</text>
+<text x="292" y="722" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">schakelaar</text>
 <rect x="1130" y="410" width="305" height="170" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
 <text x="1144" y="455" font-size="14" text-anchor="start" fill="#dc2626" font-weight="bold">5V</text>
 <text x="1144" y="500" font-size="14" text-anchor="start" fill="#0e7490" font-weight="bold">DIN</text>
@@ -304,7 +304,7 @@
 <text x="40" y="1400" font-size="16" text-anchor="start" fill="#111827" font-weight="bold">Let op</text>
 <text x="40" y="1426" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Meet eerst of de omvormer 4,9-5,1 V geeft (geel en zwart), vóórdat je de ESP32 en de ringen aansluit.</text>
 <text x="40" y="1450" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Zet de zekering zo dicht mogelijk op de pluspool van de accu. Cut-off: + lang indrukken: 11,5 V; − lang indrukken: 1,3 V.</text>
-<text x="40" y="1474" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Encoder: C is meestal het middelste van de 3 pootjes. Draait een knop verkeerd om? Wissel dan A en B (pin_a en pin_b in kookplaten.yaml).</text>
-<text x="40" y="1498" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• De 10 kΩ-weerstanden gaan naar de 3V3-pin van de ESP32, nooit naar 5V. Data gaat naar DIN van de buitenste ring; de laatste DO blijft los.</text>
+<text x="40" y="1474" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Potmeter: de loper is het middelste van de 3 pootjes. Gaat de plaat aan als je dichtdraait? Wissel dan de pootjes 3V3 en GND.</text>
+<text x="40" y="1498" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• De potmeters krijgen 3V3 van de ESP32, nooit 5V. Data gaat naar DIN van de buitenste ring; de laatste DO blijft los.</text>
 <text x="40" y="1522" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Zet de hoofdschakelaar uit voordat je de USB-kabel in de ESP32 steekt. Niet getekend: de optionele 74AHCT125 (zie README).</text>
 </svg>

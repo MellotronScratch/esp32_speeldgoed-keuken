@@ -2,12 +2,12 @@
 Speelgoed keuken met LED-Ring kookplaat, aangestuurd door ESP32
 
 Vier kookplaten met elk zes WS2812B-ringen (93 LEDs) en een eigen draaiknop: een
-rotary encoder met drukknop. Elke klik naar rechts zet de plaat een stapje hoger,
-en de ringen lichten één voor één op, van binnen naar buiten. Twee klikjes is één
-ring, dus na 12 klikjes staat de plaat op vol. Terugdraaien zet hem lager, en de
-knop indrukken zet hem in één keer uit. Na het aanzetten staan alle platen uit, en
-een plaat die 30 minuten niet is aangeraakt gaat vanzelf uit. De firmware is
-ESPHome en werkt ook zonder wifi.
+potmeter met schakelaar, net als bij een echt fornuis. Draai je de knop uit de
+nulstand, dan klikt de schakelaar en gaat de plaat aan op de laagste stand. Verder
+draaien zet hem hoger, en de ringen lichten één voor één op, van binnen naar buiten.
+Er zijn 12 standen: twee per ring. Dichtdraaien tot de klik zet de plaat uit. Een
+plaat die 30 minuten niet is aangeraakt gaat vanzelf uit, en weer aan zodra iemand
+aan de knop draait. De firmware is ESPHome en werkt ook zonder wifi.
 
 Staan er meerdere platen op vol, dan spelen die een animatie af:
 
@@ -23,9 +23,9 @@ Staan er meerdere platen op vol, dan spelen die een animatie af:
 |---|---|---|
 | 1 | ESP32-WROOM-32 devboard (38 pins) | De besturing |
 | 4 | LED-ringsets WS2812B, 93 LEDs | De kookplaten |
-| 4 | Rotary encoder met drukknop (EC11-type: 3 pootjes aan de ene kant, 2 aan de andere) | De knoppen |
+| 4 | Potmeter B10K met schakelaar (lineair, mono, 5 pootjes: 3 voor de potmeter, 2 voor de schakelaar) | De knoppen |
+| 4 | Condensator 100 nF (keramisch) | Tussen loper en GND van elke potmeter, tegen ruis |
 | 4 | Weerstand 330 Ω | In elke datalijn |
-| 2 | Weerstand 10 kΩ | Pull-ups voor encoder 1 (GPIO34 en GPIO35) |
 | 1 | Elco 470 µF, minstens 10 V | Vangt stroompieken op bij de ESP32; aangeraden |
 | 1 | AGM-accu 12 V, 5-7 Ah | Voedt alles |
 | 1 | Zekering 5 A met houder | Direct op de pluspool van de accu |
@@ -48,42 +48,43 @@ Staan er meerdere platen op vol, dan spelen die een animatie af:
 
  ESP32 GPIO ──[330Ω]──► DIN van de ring
 
- Encoder, kant met 3 pootjes:  A ──► GPIO     C (midden) ──► GND     B ──► GPIO
- Encoder, kant met 2 pootjes:  het ene pootje ──► GND, het andere ──► GPIO (drukknop)
-
- Alleen encoder 1:  GPIO34 ──[10kΩ]── 3V3   en   GPIO35 ──[10kΩ]── 3V3
+ Potmeter, 3 pootjes:   buiten ──► 3V3     loper (midden) ──► GPIO (ADC)     buiten ──► GND
+                        [100nF] tussen loper en GND, zo dicht mogelijk bij de potmeter
+ Schakelaar, 2 pootjes: het ene pootje ──► GND, het andere ──► GPIO
 ```
 
 ### Per kookplaat
 
-| Kookplaat | Encoder A | Encoder B | Drukknop | LED-data, via 330 Ω naar DIN |
-|---|---|---|---|---|
-| 1 | GPIO34 (IO34), met 10 kΩ naar 3V3 | GPIO35 (IO35), met 10 kΩ naar 3V3 | GPIO32 (IO32) | GPIO16 (IO16) |
-| 2 | GPIO33 (IO33) | GPIO25 (IO25) | GPIO26 (IO26) | GPIO17 (IO17) |
-| 3 | GPIO27 (IO27) | GPIO14 (IO14) | GPIO13 (IO13) | GPIO18 (IO18) |
-| 4 | GPIO23 (IO23) | GPIO22 (IO22) | GPIO21 (IO21) | GPIO19 (IO19) |
+| Kookplaat | Potmeter, loper | Schakelaar | LED-data, via 330 Ω naar DIN |
+|---|---|---|---|
+| 1 | GPIO36 (VP) | GPIO32 (IO32) | GPIO16 (IO16) |
+| 2 | GPIO39 (VN) | GPIO33 (IO33) | GPIO17 (IO17) |
+| 3 | GPIO34 (IO34) | GPIO25 (IO25) | GPIO18 (IO18) |
+| 4 | GPIO35 (IO35) | GPIO26 (IO26) | GPIO19 (IO19) |
 
-Bij elke encoder gaan C en één pootje van de drukknop naar GND.
+Bij elke potmeter gaat het ene buitenste pootje naar 3V3 en het andere naar GND, en één pootje van de schakelaar naar GND.
 
 ### Waar je op moet letten
 
 - **Eerst de omvormer meten.** De uitgang staat vast op 5 V. Meet toch met de multimeter tussen de gele en de zwarte uitgangsdraad dat hij 4,9 tot 5,1 V geeft, **voordat** je de ESP32 en de ringen aansluit. Rood en zwart aan de ingang, geel en zwart aan de uitgang: verwissel ze niet.
 - **Voed de LEDs niet via de ESP32.** De 5V-stroom gaat rechtstreeks van de omvormer naar de ringen.
-- **Alle GND's moeten verbonden zijn**: omvormer, ESP32, ringen en encoders.
-- **Nooit 5V op een encoder of op de 10 kΩ-weerstanden.** Meer dan 3,3 V op een pin kan de ESP32 beschadigen.
-- **Encoder-pootjes:** aan de kant met 3 pootjes zit C (gemeenschappelijk) meestal in het midden. Twijfel je, meet dan met de multimeter: C heeft bij het draaien afwisselend contact met beide andere pootjes. Bij de drukknop maakt het niet uit welk pootje naar GND gaat.
+- **Alle GND's moeten verbonden zijn**: omvormer, ESP32, ringen en potmeters.
+- **Nooit 5V op een potmeter.** De potmeters krijgen 3V3 van de ESP32. Meer dan 3,3 V op een pin kan de ESP32 beschadigen.
+- **Potmeter-pootjes:** de loper is het middelste van de 3 pootjes. Twijfel je, meet dan met de multimeter: tussen de twee buitenste pootjes blijft de weerstand altijd 10 kΩ, en naar de loper verandert hij als je draait. Bij de schakelaar maakt het niet uit welk pootje naar GND gaat.
 - **Ring-ingang:** de datadraad gaat naar **DI/DIN**, nooit naar DO/DOUT. Binnen een plaat gaat de DO van een ring naar de DI van de volgende ring. De DO van de laatste ring blijft los; isoleer hem. Controleer de opdruk op de print, want de draadkleuren verschillen per partij.
 - **Draaddikte:** 0,75 mm² vanaf de accu en de omvormer, minstens 0,5 mm² naar elke ring.
 - **Datadraden:** zo kort mogelijk, liefst onder de 50 cm, en het liefst naast een GND-draad.
-- **Draait een knop de verkeerde kant op?** Wissel dan A en B om, met de draden of door `pin_a` en `pin_b` te wisselen in [kookplaten.yaml](esphome/kookplaten.yaml).
-- **Telt een knop maar bij elke tweede klik?** Zet dan `resolution` in [hob.yaml](esphome/hob.yaml) op 2.
+- **Draait een knop de verkeerde kant op?** Staat de plaat op vol net na de klik, en op stand 1 als je hem helemaal opendraait? Wissel dan de twee buitenste pootjes van die potmeter (3V3 en GND).
+- **Haal je vol niet, of staat hij al ver voor het eind op vol?** Pas dan `POT_FULL_V` aan in [hob_effect.h](esphome/hob_effect.h).
 - **Elco:** plaats hem zo dicht mogelijk bij de 5V- en GND-pin van de ESP32, of bij het punt waar de 5V-draden naar de ringen splitsen. Laat je hem weg, doe dan de starttest extra goed. Valt de ESP32 uit, of knipperen er LEDs, dan moet hij er alsnog in.
 - **USB en omvormer:** zet de hoofdschakelaar uit voordat je de USB-kabel insteekt. Wil je testen met USB, verbind dan alleen de GND van de omvormer met de ESP32, niet de 5V.
 
 ### Waarom deze pins
 
-- **Geen strapping-pins:** GPIO0, 2, 5, 12 en 15 bepalen hoe de ESP32 opstart, dus die blijven vrij. GPIO4 is ook nog vrij, voor later.
-- **Encoders:** alle encoderpinnen hebben een ingebouwde pull-up, behalve GPIO34 en GPIO35. Die kunnen alleen lezen en hebben geen pull-up, vandaar de twee weerstanden van 10 kΩ bij encoder 1.
+- **Geen strapping-pins:** GPIO0, 2, 5, 12 en 15 bepalen hoe de ESP32 opstart, dus die blijven vrij.
+- **Potmeters op ADC1:** de ESP32 heeft twee analoge ingangen (ADC1 en ADC2), maar ADC2 werkt niet als wifi aan staat. De potmeters zitten daarom op GPIO36 (VP), 39 (VN), 34 en 35: die zijn ADC1 en kunnen alleen lezen, dus ze zijn verder nergens anders voor nodig.
+- **Schakelaars:** GPIO32, 33, 25 en 26 hebben een ingebouwde pull-up, dus er zijn geen weerstanden nodig. Ze zitten aan dezelfde kant van het board als de potmeters.
+- **Nog vrij voor later:** GPIO4, 13, 14, 21, 22, 23 en 27.
 - **Data op GPIO16-19:** zo zitten de datalijnen bij elkaar aan één kant van het board.
 - **Vier losse datalijnen:** als één plaat stukgaat, blijven de andere drie werken.
 
@@ -161,7 +162,7 @@ ESPHome haalt het keukendeel dan bij elke build zelf van GitHub (`refresh: 0d`).
 
 ### Bediening vanuit Home Assistant
 
-Home Assistant ziet per plaat een schuifje **Stand Kookplaat N** (0 tot 12). Dat werkt hetzelfde als klikken aan de knop: dezelfde ringen, dezelfde animaties en dezelfde stroomgrens. De lampen zelf zijn bewust verborgen, zodat niemand vanuit Home Assistant de helderheid of kleur kan instellen en zo de stroomgrens omzeilt.
+Home Assistant ziet per plaat een sensor **Stand Kookplaat N** (0 tot 12): de stand waarop de plaat brandt. Instellen kan niet, want een potmeter kan de software niet verdraaien; de stand volgt altijd de knop. De lampen zelf zijn bewust verborgen, zodat niemand vanuit Home Assistant de helderheid of kleur kan instellen en zo de stroomgrens omzeilt.
 
 ### Via de command line
 
@@ -171,7 +172,7 @@ Nieuwere Python-versies werken nog niet met ESPHome (3.15 faalt, 3.13 werkt), du
 pipx install --python python3.13 esphome
 cd esphome
 cp secrets.yaml.example secrets.yaml   # en vul secrets.yaml in
-openssl rand -base64 32                # plak dit als api_key in secrets.yaml
+openssl rand -base64 32                # plak dit als keukentje__api_key in secrets.yaml
 esphome run keukentje.yaml             # eerste keer: kies de USB-poort
 ```
 
@@ -183,8 +184,9 @@ Wordt het board niet herkend, installeer dan de driver voor de USB-chip (CP2102 
 | Wat | Waar |
 |---|---|
 | Aantal LEDs per kookplaat | `leds_per_hob` in [kookplaten.yaml](esphome/kookplaten.yaml) én `RING_SIZES` in [hob_effect.h](esphome/hob_effect.h) |
-| Aantal klikjes van uit tot vol | `clicks_full` in [kookplaten.yaml](esphome/kookplaten.yaml) |
-| Draairichting van een knop | Wissel `pin_a` en `pin_b` in [kookplaten.yaml](esphome/kookplaten.yaml) |
+| Aantal standen van uit tot vol | `steps_full` in [kookplaten.yaml](esphome/kookplaten.yaml) |
+| Draairichting van een knop | Wissel de buitenste pootjes van de potmeter (3V3 en GND) |
+| Bereik van de knop | `POT_START_V`, `POT_FULL_V` en `POT_HYSTERESIS` in [hob_effect.h](esphome/hob_effect.h) |
 | Helderheid | `BRIGHTNESS` (0.0 - 1.0) in [hob_effect.h](esphome/hob_effect.h) |
 | Tempo van de ringen, automatisch uit, stroomgrens | Bovenaan [hob_effect.h](esphome/hob_effect.h) |
 | Kleur | `GREEN_RATIO` in [hob_effect.h](esphome/hob_effect.h) |
@@ -197,8 +199,8 @@ Wordt het board niet herkend, installeer dan de driver voor de USB-chip (CP2102 
 
 Epoxy kun je niet meer openmaken, dus test eerst alles:
 
-1. **Ringvolgorde.** Draai een knop twee klikjes: de binnenste LED hoort aan te gaan. Begint hij buiten, of lopen de ringen door elkaar, zet dan `DATA_ENTERS_AT_CENTER` om. Bij de huidige bedrading komt de data binnen bij de buitenste ring (`false`).
-2. **Alles aangesloten testen.** Controleer bij alle vier de platen de draairichting, alle 12 klikjes en de drukknop. Zet ook twee, drie en vier platen op vol, en kijk of de juiste animatie start en weer stopt zodra je één knop een klik terugdraait.
+1. **Ringvolgorde.** Draai een knop net voorbij de klik: de binnenste LED hoort aan te gaan. Begint hij buiten, of lopen de ringen door elkaar, zet dan `DATA_ENTERS_AT_CENTER` om. Bij de huidige bedrading komt de data binnen bij de buitenste ring (`false`).
+2. **Alles aangesloten testen.** Controleer bij alle vier de platen de draairichting, of de plaat uitgaat bij de klik, en of hij vol haalt voor het einde van de knop. Zet ook twee, drie en vier platen op vol, en kijk of de juiste animatie start en weer stopt zodra je één knop een stukje terugdraait.
 3. **Starttest.** Zet de hoofdschakelaar een paar keer uit en aan, en zet daarna telkens alle platen op vol. De ESP32 mag niet uitvallen of herstarten.
 4. **Cut-off testen.** Controleer met de multimeter bij welke accuspanning het ledje op de cut-off uitgaat, en of hij pas weer aangaat als de accu bijgeladen is.
 5. **Warmtetest.** Laat alle platen minstens 30 minuten op vol staan, afgedekt zoals ze straks zitten. Voel of ze warm worden en meet het liefst: blijf ruim onder de 50 °C op het oppervlak.

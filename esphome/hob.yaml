@@ -1,59 +1,44 @@
-# Eén kookplaat: één draaiknop (rotary encoder met drukknop) en één LED-ringset.
+# Eén kookplaat: één draaiknop (lineaire potmeter B10K met schakelaar) en één LED-ringset.
 # Wordt vier keer ingeladen vanuit kookplaten.yaml.
 
 sensor:
-  - platform: rotary_encoder
-    id: knob_${index}
+  # De spanning op het middelste pootje van de potmeter: 0 V is dicht, ongeveer 3,3 V is vol.
+  - platform: adc
+    id: pot_${index}
     internal: true
-    pin_a:
-      number: ${pin_a}
-      mode:
-        input: true
-        pullup: ${pullup}
-    pin_b:
-      number: ${pin_b}
-      mode:
-        input: true
-        pullup: ${pullup}
-    # Telt hij maar bij elke tweede klik? Zet resolution dan op 2.
-    resolution: 1
-    min_value: 0
-    max_value: ${clicks_full}
-    # Na het aanzetten staan alle platen uit.
-    restore_mode: ALWAYS_ZERO
-
-binary_sensor:
-  - platform: gpio
-    id: button_${index}
-    internal: true
-    pin:
-      number: ${button_pin}
-      mode: { input: true, pullup: true }
-      inverted: true
+    pin: ${pot_pin}
+    # Zo meet de ESP32 het hele bereik van 0 tot ongeveer 3,1 V.
+    attenuation: 12db
+    update_interval: 20ms
     filters:
-      - delayed_on_off: 20ms
-    # Knop indrukken: plaat uit.
-    on_press:
-      - sensor.rotary_encoder.set_value:
-          id: knob_${index}
-          value: 0
+      # Haalt uitschieters weg, zodat een ring niet flikkert.
+      - median:
+          window_size: 5
+          send_every: 1
 
-# Schuifje in Home Assistant: doet hetzelfde als klikken aan de knop.
-number:
+  # In Home Assistant: op welke stand de plaat staat (0 is uit). Alleen aflezen,
+  # want de stand volgt altijd de knop.
   - platform: template
     id: stand_${index}
     name: Stand ${name}
     icon: mdi:stove
-    min_value: 0
-    max_value: ${clicks_full}
-    step: 1
+    accuracy_decimals: 0
     update_interval: 1s
     lambda: |-
-      return id(knob_${index}).state;
-    set_action:
-      - sensor.rotary_encoder.set_value:
-          id: knob_${index}
-          value: !lambda "return x;"
+      return hobs[${index}].stand;
+
+binary_sensor:
+  # De schakelaar van de potmeter: klikt aan als je de knop uit de nulstand draait.
+  - platform: gpio
+    id: switch_${index}
+    internal: true
+    pin:
+      number: ${switch_pin}
+      mode: { input: true, pullup: true }
+      # Schakelaar dicht trekt de pin naar GND: dat is "aan".
+      inverted: true
+    filters:
+      - delayed_on_off: 20ms
 
 light:
   - platform: esp32_rmt_led_strip
@@ -77,7 +62,4 @@ light:
           name: Kookplaat
           update_interval: 50ms
           lambda: |-
-            // draw_hob geeft true terug als de plaat automatisch uit moet.
-            if (draw_hob(it, hobs[${index}], id(knob_${index}).state, ${clicks_full})) {
-              id(knob_${index}).set_value(0);
-            }
+            draw_hob(it, hobs[${index}], id(pot_${index}).state, id(switch_${index}).state, ${steps_full});

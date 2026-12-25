@@ -1,5 +1,6 @@
 #pragma once
-// Het kookplaat-effect: de draaiknop bepaalt hoeveel ringen er branden, en de
+// Het kookplaat-effect: de draaiknop (een potmeter met schakelaar) bepaalt hoeveel
+// ringen er branden, en de
 // ringen lichten één voor één langzaam op, van binnen naar buiten. Staan alle
 // vier de platen op vol, dan geven ze samen een kleurenshow in alle kleuren van
 // de regenboog. De getallen hieronder kun je gerust aanpassen.
@@ -19,7 +20,18 @@ static const bool DATA_ENTERS_AT_CENTER = false;
 
 static const float RING_FADE_IN_SEC = 0.8f;   // zo lang doet één ring over aangaan
 static const float RING_FADE_OUT_SEC = 0.5f;  // zo lang doet één ring over uitgaan
+// Na zo lang niet aan de knop komen gaat de plaat uit. Hij gaat weer aan zodra
+// iemand de knop verdraait, of hem dicht- en weer opendraait.
 static const uint32_t AUTO_OFF_MS = 30UL * 60UL * 1000UL;  // 30 minuten
+
+// De potmeter. Net na de klik van de schakelaar staat de plaat op stand 1; bij
+// POT_FULL_V staat hij op vol. De ESP32 meet tot ongeveer 3,1 V, dus vol ligt iets
+// lager, zodat je vol altijd haalt. Haal je vol niet, verlaag dan POT_FULL_V.
+static const float POT_START_V = 0.15f;
+static const float POT_FULL_V = 2.9f;
+// Zoveel moet je voorbij de grens draaien voor de stand wisselt (deel van één stand).
+// Zo flikkert een ring niet als de knop precies op de grens staat.
+static const float POT_HYSTERESIS = 0.2f;
 
 // Stroom voor alle LEDs samen, op 5 V. 1700 mA is zuinig voor de accu. De omvormer
 // kan 5 A, dus dit mag tot ongeveer 3300 (dan is de accu wel sneller leeg).
@@ -54,8 +66,10 @@ static const float WAVE_TAIL_RINGS = 0.6f;  // hoe snel de vorige ring uitgaat (
 
 struct Hob {
   float rings_lit = 0.0f;  // bijvoorbeeld 2.5: twee ringen aan, de derde half
-  float position = 0.0f;   // stand van de knop: 0.0 is uit, 1.0 is vol
-  float last_clicks = 0.0f;
+  float position = 0.0f;   // hoe hoog de plaat brandt: 0.0 is uit, 1.0 is vol
+  int knob_stand = 0;      // de stand van de knop, 0 is uit
+  int stand = 0;           // de stand waarop de plaat brandt: 0 als hij vanzelf uit ging
+  bool asleep = false;     // vanzelf uitgegaan na AUTO_OFF_MS
   uint32_t last_touch_ms = 0;
   uint32_t last_draw_ms = 0;
 };
@@ -225,27 +239,39 @@ inline Rgb show_color(int hob, int ring, int index, float t) {
   return mix(color, next, (scene_t - blend_start) / SHOW_BLEND_SEC);
 }
 
-// Tekent één kookplaat. Geeft true terug als de knop op nul gezet moet worden,
-// omdat de plaat te lang niet is aangeraakt.
-inline bool draw_hob(esphome::light::AddressableLight &it, Hob &hob, float clicks, int clicks_full) {
-  if (std::isnan(clicks)) clicks = 0.0f;
+// Rekent de spanning van de potmeter om naar een stand van 1 tot steps_full.
+// Is de schakelaar uit, dan is de stand altijd 0.
+inline int knob_to_stand(const Hob &hob, float volts, bool switch_on, int steps_full) {
+  if (!switch_on) return 0;
+  if (std::isnan(volts)) return std::max(1, hob.knob_stand);
+  const float raw = 1.0f + (volts - POT_START_V) / (POT_FULL_V - POT_START_V) * (steps_full - 1);
+  const int current = std::max(1, hob.knob_stand);
+  if (std::fabs(raw - current) < 0.5f + POT_HYSTERESIS) return current;
+  return std::max(1, std::min(steps_full, static_cast<int>(std::lround(raw))));
+}
+
+// Tekent één kookplaat.
+inline void draw_hob(esphome::light::AddressableLight &it, Hob &hob, float volts, bool switch_on,
+                     int steps_full) {
   const uint32_t now = esphome::millis();
 
   float dt = (now - hob.last_draw_ms) / 1000.0f;
   hob.last_draw_ms = now;
   if (dt > 0.2f) dt = 0.2f;
 
-  // Knop gedraaid of ingedrukt? Dan begint de timer voor automatisch uit opnieuw.
-  bool auto_off = false;
-  if (clicks != hob.last_clicks) {
-    hob.last_clicks = clicks;
+  // Knop verdraaid? Dan begint de timer voor automatisch uit opnieuw, en gaat een
+  // plaat die vanzelf uit was gegaan weer aan.
+  const int knob_stand = knob_to_stand(hob, volts, switch_on, steps_full);
+  if (knob_stand != hob.knob_stand) {
+    hob.knob_stand = knob_stand;
     hob.last_touch_ms = now;
-  } else if (clicks > 0.0f && now - hob.last_touch_ms > AUTO_OFF_MS) {
-    hob.last_touch_ms = now;
-    auto_off = true;
+    hob.asleep = false;
+  } else if (knob_stand > 0 && now - hob.last_touch_ms > AUTO_OFF_MS) {
+    hob.asleep = true;
   }
+  hob.stand = hob.asleep ? 0 : knob_stand;
 
-  hob.position = std::fmax(0.0f, std::fmin(1.0f, clicks / clicks_full));
+  hob.position = static_cast<float>(hob.stand) / steps_full;
   const float target = hob.position * RING_COUNT;
   if (hob.rings_lit < target) {
     hob.rings_lit = std::fmin(target, hob.rings_lit + dt / RING_FADE_IN_SEC);
@@ -288,5 +314,4 @@ inline bool draw_hob(esphome::light::AddressableLight &it, Hob &hob, float click
     }
   }
   while (led < it.size()) it[led++] = esphome::Color(0, 0, 0);
-  return auto_off;
 }
