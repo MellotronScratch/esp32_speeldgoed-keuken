@@ -165,7 +165,7 @@ ESPHome haalt het keukendeel dan bij elke build zelf van GitHub (`refresh: 0d`).
 
 ### Bediening vanuit Home Assistant
 
-Home Assistant ziet per plaat een sensor **Stand Kookplaat N** (0 tot 12): de stand waarop de plaat brandt. Instellen kan niet, want een potmeter kan de software niet verdraaien; de stand volgt altijd de knop. De lampen zelf zijn bewust verborgen, zodat niemand vanuit Home Assistant de helderheid of kleur kan instellen en zo de stroomgrens omzeilt.
+Home Assistant ziet per plaat een schuifje **Stand Kookplaat N** (0 tot 12). Het laat zien op welke stand de plaat brandt, en je kunt het verzetten. De software kan de potmeter niet verdraaien, dus geldt: **de laatste verandering wint**. Zet je in Home Assistant een stand, dan volgt de plaat die, ook als de knop dicht staat. Draait daarna iemand aan de knop, dan neemt de knop het weer over. Automatisch uit na 30 minuten geldt ook voor een stand uit Home Assistant. De lampen zelf zijn bewust verborgen, zodat niemand vanuit Home Assistant de helderheid of kleur kan instellen en zo de stroomgrens omzeilt.
 
 ### Via de command line
 

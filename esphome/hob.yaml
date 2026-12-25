@@ -16,16 +16,23 @@ sensor:
           window_size: 5
           send_every: 1
 
-  # In Home Assistant: op welke stand de plaat staat (0 is uit). Alleen aflezen,
-  # want de stand volgt altijd de knop.
+# Schuifje in Home Assistant: laat zien op welke stand de plaat brandt (0 is uit), en
+# je kunt hem verzetten. De laatste verandering wint: draait daarna iemand aan de
+# knop, dan neemt de knop het weer over.
+number:
   - platform: template
     id: stand_${index}
     name: Stand ${name}
     icon: mdi:stove
-    accuracy_decimals: 0
+    min_value: 0
+    max_value: ${steps_full}
+    step: 1
     update_interval: 1s
     lambda: |-
       return hobs[${index}].stand;
+    set_action:
+      - lambda: |-
+          set_stand_from_ha(hobs[${index}], x, ${steps_full});
 
 binary_sensor:
   # De schakelaar van de potmeter: klikt aan als je de knop uit de nulstand draait.

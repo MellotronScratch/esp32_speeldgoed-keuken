@@ -77,6 +77,7 @@ struct Hob {
   float rings_lit = 0.0f;  // bijvoorbeeld 2.5: twee ringen aan, de derde half
   float position = 0.0f;   // hoe hoog de plaat brandt: 0.0 is uit, 1.0 is vol
   int knob_stand = 0;      // de stand van de knop, 0 is uit
+  int ha_stand = -1;       // stand uit Home Assistant, of -1 als de knop het voor het zeggen heeft
   int stand = 0;           // de stand waarop de plaat brandt: 0 als hij vanzelf uit ging
   bool asleep = false;     // vanzelf uitgegaan na AUTO_OFF_MS
   uint32_t last_touch_ms = 0;
@@ -276,6 +277,15 @@ inline int knob_to_stand(const Hob &hob, float volts, bool switch_on, int steps_
   return std::max(1, std::min(steps_full, static_cast<int>(std::lround(raw))));
 }
 
+// Home Assistant zet een stand. Die geldt tot iemand weer aan de knop draait:
+// de laatste verandering wint.
+inline void set_stand_from_ha(Hob &hob, float value, int steps_full) {
+  if (std::isnan(value)) return;
+  hob.ha_stand = std::max(0, std::min(steps_full, static_cast<int>(std::lround(value))));
+  hob.last_touch_ms = esphome::millis();
+  hob.asleep = false;
+}
+
 // Tekent één kookplaat.
 inline void draw_hob(esphome::light::AddressableLight &it, Hob &hob, float volts, bool switch_on,
                      int steps_full) {
@@ -285,17 +295,19 @@ inline void draw_hob(esphome::light::AddressableLight &it, Hob &hob, float volts
   hob.last_draw_ms = now;
   if (dt > 0.2f) dt = 0.2f;
 
-  // Knop verdraaid? Dan begint de timer voor automatisch uit opnieuw, en gaat een
+  // Knop verdraaid? Dan heeft de knop het weer voor het zeggen (ook als Home Assistant
+  // een stand had gezet), begint de timer voor automatisch uit opnieuw, en gaat een
   // plaat die vanzelf uit was gegaan weer aan.
   const int knob_stand = knob_to_stand(hob, volts, switch_on, steps_full);
   if (knob_stand != hob.knob_stand) {
     hob.knob_stand = knob_stand;
+    hob.ha_stand = -1;
     hob.last_touch_ms = now;
     hob.asleep = false;
-  } else if (knob_stand > 0 && now - hob.last_touch_ms > AUTO_OFF_MS) {
-    hob.asleep = true;
   }
-  hob.stand = hob.asleep ? 0 : knob_stand;
+  const int wanted = hob.ha_stand >= 0 ? hob.ha_stand : knob_stand;
+  if (wanted > 0 && now - hob.last_touch_ms > AUTO_OFF_MS) hob.asleep = true;
+  hob.stand = hob.asleep ? 0 : wanted;
 
   hob.position = static_cast<float>(hob.stand) / steps_full;
   const float target = hob.position * RING_COUNT;
