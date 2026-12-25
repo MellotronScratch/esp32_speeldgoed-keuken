@@ -20,6 +20,8 @@ static const bool DATA_ENTERS_AT_CENTER = false;
 
 static const float RING_FADE_IN_SEC = 0.8f;   // zo lang doet één ring over aangaan
 static const float RING_FADE_OUT_SEC = 0.5f;  // zo lang doet één ring over uitgaan
+// Lager zetten dooft de buitenste ringen eerst. Helemaal uitzetten dooft juist van
+// binnen naar buiten, ring voor ring, met de snelheid van RING_FADE_OUT_SEC.
 // Na zo lang niet aan de knop komen gaat de plaat uit. Hij gaat weer aan zodra
 // iemand de knop verdraait, of hem dicht- en weer opendraait.
 static const uint32_t AUTO_OFF_MS = 30UL * 60UL * 1000UL;  // 30 minuten
@@ -50,8 +52,11 @@ static const float GREEN_RATIO = 0.28f;
 // De kleur van elke ring bij de start, van binnen naar buiten, als plek op het regenboogwiel:
 // 0.0 rood, 0.08 oranje, 0.15 geel, 0.33 groen, 0.67 blauw, 0.80 paars, 0.89 roze.
 static const float RING_HUES[] = {0.15f, 0.08f, 0.0f, 0.89f, 0.80f, 0.70f};
-static const float HUE_DRIFT = 0.04f;       // hoe ver de kleuren langzaam heen en weer schuiven
-static const float HUE_DRIFT_SEC = 12.0f;   // zo lang duurt één keer heen en weer
+// Rimpeling: zolang de plaat aan is, loopt er steeds een zachte golf van kleur en
+// licht van het midden naar buiten.
+static const float RIPPLE_SEC = 3.0f;          // zo lang doet één rimpeling over van midden naar buiten
+static const float RIPPLE_HUE = 0.05f;         // hoe ver de kleur meeschuift (0 = geen kleurverschil)
+static const float RIPPLE_BRIGHTNESS = 0.2f;   // hoeveel feller de top van de rimpeling is (0 = niet)
 // Alle kleuren draaien samen heel langzaam het regenboogwiel rond: de ringen houden
 // hun onderlinge verschil, maar de buitenring gaat bijvoorbeeld van blauw via paars,
 // roze, rood, oranje, geel en groen weer naar blauw.
@@ -79,6 +84,7 @@ static const float WAVE_TAIL_RINGS = 0.6f;  // hoe snel de vorige ring uitgaat (
 
 struct Hob {
   float rings_lit = 0.0f;  // bijvoorbeeld 2.5: twee ringen aan, de derde half
+  float rings_out = 0.0f;  // bij uitzetten: zoveel ringen zijn vanaf het midden al uit
   float position = 0.0f;   // hoe hoog de plaat brandt: 0.0 is uit, 1.0 is vol
   int knob_stand = 0;      // de stand van de knop, 0 is uit
   int ha_stand = -1;       // stand uit Home Assistant, of -1 als de knop het voor het zeggen heeft
@@ -204,15 +210,17 @@ inline float random01(uint32_t x) {
   return (x & 0xFFFF) / 65535.0f;
 }
 
-// De gewone kleur van een plaat: elke ring zijn eigen warme kleur, die langzaam een
-// beetje verschuift, en elke LED flakkert zachtjes, als een kaarsvlam.
+// De gewone kleur van een plaat: elke ring zijn eigen kleur, met een zachte rimpeling
+// van binnen naar buiten, en elke LED flakkert zachtjes, als een kaarsvlam.
 static_assert(sizeof(RING_HUES) / sizeof(RING_HUES[0]) == sizeof(RING_SIZES) / sizeof(RING_SIZES[0]),
               "RING_HUES moet voor elke ring een kleur hebben");
 
 inline Rgb hob_color(int hob, int ring, int index, float t, float cycle) {
   const float pi = 3.14159f;
-  const float drift = HUE_DRIFT * std::sin(2.0f * pi * t / HUE_DRIFT_SEC + ring * 0.9f + hob * 1.7f);
-  const Rgb color = rainbow(RING_HUES[ring] + cycle + drift);
+  // De rimpeling: een golf die in RIPPLE_SEC van het midden naar de buitenste ring loopt.
+  const float ripple = std::sin(2.0f * pi * (t / RIPPLE_SEC - static_cast<float>(ring) / RING_COUNT) + hob * 1.7f);
+  const Rgb color = scale(rainbow(RING_HUES[ring] + cycle + RIPPLE_HUE * ripple),
+                          1.0f - RIPPLE_BRIGHTNESS * (0.5f - 0.5f * ripple));
 
   const uint32_t led_id = hob * 4096u + ring * 256u + index;
   const float slow = std::sin(t * (1.5f + 1.5f * random01(led_id)) + 6.3f * random01(led_id + 1u));
@@ -315,10 +323,18 @@ inline void draw_hob(esphome::light::AddressableLight &it, Hob &hob, float volts
 
   hob.position = static_cast<float>(hob.stand) / steps_full;
   const float target = hob.position * RING_COUNT;
-  if (hob.rings_lit < target) {
-    hob.rings_lit = std::fmin(target, hob.rings_lit + dt / RING_FADE_IN_SEC);
+  if (target <= 0.0f && hob.rings_lit > 0.0f) {
+    // Helemaal uit: de ringen doven van binnen naar buiten.
+    hob.rings_out += dt / RING_FADE_OUT_SEC;
+    if (hob.rings_out >= std::ceil(hob.rings_lit)) hob.rings_lit = hob.rings_out = 0.0f;
   } else {
-    hob.rings_lit = std::fmax(target, hob.rings_lit - dt / RING_FADE_OUT_SEC);
+    // Weer aangezet tijdens het uitgaan? Dan komen de binnenste ringen terug.
+    hob.rings_out = std::fmax(0.0f, hob.rings_out - dt / RING_FADE_IN_SEC);
+    if (hob.rings_lit < target) {
+      hob.rings_lit = std::fmin(target, hob.rings_lit + dt / RING_FADE_IN_SEC);
+    } else {
+      hob.rings_lit = std::fmax(target, hob.rings_lit - dt / RING_FADE_OUT_SEC);
+    }
   }
 
   const float red = 255.0f * allowed_level() * std::fmax(0.0f, std::fmin(1.0f, BRIGHTNESS));
@@ -344,7 +360,8 @@ inline void draw_hob(esphome::light::AddressableLight &it, Hob &hob, float volts
   int led = 0;
   for (int step = 0; step < RING_COUNT; step++) {
     const int ring = DATA_ENTERS_AT_CENTER ? step : RING_COUNT - 1 - step;
-    float ring_amount = std::fmax(0.0f, std::fmin(1.0f, hob.rings_lit - ring));
+    float ring_amount = std::fmax(0.0f, std::fmin(1.0f, hob.rings_lit - ring)) *
+                        std::fmax(0.0f, std::fmin(1.0f, ring + 1.0f - hob.rings_out));
     if (wave) ring_amount = wave_amount(ring, wave_t);
     for (int i = 0; i < RING_SIZES[ring] && led < it.size(); i++) {
       Rgb c;
