@@ -47,11 +47,15 @@ static const float RED_MA = 20.0f;       // rood op volle sterkte
 // kost per LED evenveel stroom, dus dit hoef je niet aan te passen.
 static const float GREEN_RATIO = 0.28f;
 
-// De kleur van elke ring, van binnen naar buiten, als plek op het regenboogwiel:
+// De kleur van elke ring bij de start, van binnen naar buiten, als plek op het regenboogwiel:
 // 0.0 rood, 0.08 oranje, 0.15 geel, 0.33 groen, 0.67 blauw, 0.80 paars, 0.89 roze.
 static const float RING_HUES[] = {0.15f, 0.08f, 0.0f, 0.89f, 0.80f, 0.70f};
 static const float HUE_DRIFT = 0.04f;       // hoe ver de kleuren langzaam heen en weer schuiven
 static const float HUE_DRIFT_SEC = 12.0f;   // zo lang duurt één keer heen en weer
+// Alle kleuren draaien samen heel langzaam het regenboogwiel rond: de ringen houden
+// hun onderlinge verschil, maar de buitenring gaat bijvoorbeeld van blauw via paars,
+// roze, rood, oranje, geel en groen weer naar blauw.
+static const uint32_t COLOR_CYCLE_MS = 10UL * 60UL * 1000UL;  // 10 minuten voor een heel rondje
 static const float FLICKER = 0.25f;         // hoe sterk de LEDs flakkeren, als een kaarsvlam (0 = rustig)
 
 // Feestshow: staan alle vier de platen op vol, dan spelen ze samen een kleurenshow
@@ -205,10 +209,10 @@ inline float random01(uint32_t x) {
 static_assert(sizeof(RING_HUES) / sizeof(RING_HUES[0]) == sizeof(RING_SIZES) / sizeof(RING_SIZES[0]),
               "RING_HUES moet voor elke ring een kleur hebben");
 
-inline Rgb hob_color(int hob, int ring, int index, float t) {
+inline Rgb hob_color(int hob, int ring, int index, float t, float cycle) {
   const float pi = 3.14159f;
   const float drift = HUE_DRIFT * std::sin(2.0f * pi * t / HUE_DRIFT_SEC + ring * 0.9f + hob * 1.7f);
-  const Rgb color = rainbow(RING_HUES[ring] + drift);
+  const Rgb color = rainbow(RING_HUES[ring] + cycle + drift);
 
   const uint32_t led_id = hob * 4096u + ring * 256u + index;
   const float slow = std::sin(t * (1.5f + 1.5f * random01(led_id)) + 6.3f * random01(led_id + 1u));
@@ -329,6 +333,7 @@ inline void draw_hob(esphome::light::AddressableLight &it, Hob &hob, float volts
   const float color_max = 255.0f * MAX_LEVEL;
   // De klok voor het flakkeren loopt elk uur rond, zodat hij nauwkeurig blijft.
   const float color_t = (now % 3600000UL) / 1000.0f;
+  const float color_cycle = static_cast<float>(now % COLOR_CYCLE_MS) / COLOR_CYCLE_MS;  // 0.0 - 1.0
   const bool is_full = hob.position >= 1.0f;
   const float spiral_t = seconds_running(spiral_timer, full == 2, now);
   const float wave_t = seconds_running(wave_timer, full == 3, now);
@@ -347,7 +352,7 @@ inline void draw_hob(esphome::light::AddressableLight &it, Hob &hob, float volts
         c = show_color(hob_index, ring, i, show_t);
       } else {
         const float amount = spiral ? spiral_amount(ring, i, spiral_t) : ring_amount;
-        c = scale(hob_color(hob_index, ring, i, color_t), amount);
+        c = scale(hob_color(hob_index, ring, i, color_t, color_cycle), amount);
       }
       it[led++] = esphome::Color(to_channel(std::fmin(color_max, c.r * color_total)),
                                  to_channel(std::fmin(color_max, c.g * color_total)),
