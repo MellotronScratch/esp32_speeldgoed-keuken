@@ -15,7 +15,7 @@ Staan er meerdere platen op vol, dan spelen die een animatie af:
 |---|---|
 | 2 | Spiraal: een lichtpuntje draait rond, ring voor ring van buiten naar binnen, en daarna loopt de plaat vol |
 | 3 | Golf: één ring tegelijk van binnen naar buiten; zodra hij buiten is, start de volgende in het midden |
-| 4 | Looplicht: een golf met staart van binnen naar buiten, op alle vier de platen |
+| 4 | Feestshow in alle regenboogkleuren, op alle vier de platen samen: draaikolk, regenboogringen, discoplaten, confetti en vuurwerk, elk 8 seconden, met zachte overgangen. De show gebruikt niet meer stroom dan vier platen in oranje |
 
 ## Onderdelen
 
@@ -190,7 +190,7 @@ Wordt het board niet herkend, installeer dan de driver voor de USB-chip (CP2102 
 | Kleur | `GREEN_RATIO` in [hob_effect.h](esphome/hob_effect.h) |
 | Spiraal (2 platen vol) | `SPIRAL_SPIN_SEC`, `SPIRAL_TAIL_LEDS`, `SPIRAL_FILL_SEC` en `SPIRAL_HOLD_SEC` in [hob_effect.h](esphome/hob_effect.h) |
 | Golf (3 platen vol) | `WAVE_RING_SEC` en `WAVE_TAIL_RINGS` in [hob_effect.h](esphome/hob_effect.h) |
-| Looplicht (4 platen vol) | `CHASE_RING_SEC` en `CHASE_TAIL_RINGS` in [hob_effect.h](esphome/hob_effect.h) |
+| Feestshow (4 platen vol) | `SHOW_SCENE_SEC` en `SHOW_BLEND_SEC` in [hob_effect.h](esphome/hob_effect.h); de onderdelen zelf staan in `show_scene` |
 | Begint de plaat aan de buitenkant? | Zet `DATA_ENTERS_AT_CENTER` om in [hob_effect.h](esphome/hob_effect.h) |
 
 ## Vóór je de epoxy giet

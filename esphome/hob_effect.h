@@ -1,8 +1,9 @@
 #pragma once
 // Het kookplaat-effect: de draaiknop bepaalt hoeveel ringen er branden, en de
 // ringen lichten één voor één langzaam op, van binnen naar buiten. Staan alle
-// vier de platen op vol, dan loopt er een lichtgolf van de binnenste naar de
-// buitenste ring. De getallen hieronder kun je gerust aanpassen.
+// vier de platen op vol, dan geven ze samen een kleurenshow in alle kleuren van
+// de regenboog. De getallen hieronder kun je gerust aanpassen.
+#include <algorithm>
 #include <cmath>
 #include "esphome.h"
 
@@ -32,8 +33,12 @@ static const float LED_IDLE_MA = 1.0f;   // een LED verbruikt dit ook als hij ui
 static const float RED_MA = 20.0f;       // rood op volle sterkte
 static const float GREEN_RATIO = 0.28f;  // meer groen is meer oranje
 
-static const float CHASE_RING_SEC = 0.25f;   // zo snel gaat de golf per ring
-static const float CHASE_TAIL_RINGS = 1.5f;  // lengte van de staart, in ringen
+// Feestshow: staan alle vier de platen op vol, dan spelen ze samen een kleurenshow
+// af die steeds van onderdeel wisselt: draaikolk, regenboogringen, discoplaten,
+// confetti en vuurwerk. Daarna begint hij weer bij de draaikolk.
+static const float SHOW_SCENE_SEC = 8.0f;  // zo lang duurt elk onderdeel
+static const float SHOW_BLEND_SEC = 1.0f;  // zo lang loopt het ene onderdeel over in het volgende
+static const int SHOW_SCENES = 5;
 
 // Spiraal: staan precies twee platen op vol, dan draait op die twee een lichtpuntje
 // rond, ring voor ring van buiten naar binnen, en loopt de plaat daarna vol.
@@ -82,7 +87,7 @@ struct AnimationTimer {
   bool was_running = false;
   uint32_t start = 0;
 };
-static AnimationTimer spiral_timer, wave_timer;
+static AnimationTimer spiral_timer, wave_timer, show_timer;
 
 inline float seconds_running(AnimationTimer &timer, bool running, uint32_t now) {
   if (running && !timer.was_running) timer.start = now;
@@ -139,22 +144,85 @@ inline float spiral_amount(int ring, int index, float t) {
   return 1.0f;
 }
 
-inline bool all_knobs_open() {
-  for (const Hob &hob : hobs) {
-    if (hob.position < 1.0f) return false;
-  }
-  return true;
+// Een kleur als drie getallen van 0.0 tot 1.0.
+struct Rgb {
+  float r, g, b;
+};
+
+inline Rgb scale(Rgb c, float amount) { return {c.r * amount, c.g * amount, c.b * amount}; }
+inline Rgb mix(Rgb a, Rgb b, float f) {
+  return {a.r + (b.r - a.r) * f, a.g + (b.g - a.g) * f, a.b + (b.b - a.b) * f};
 }
 
-// Hoe fel een ring is in het looplicht (0.0 - 1.0). Alle platen lopen gelijk,
-// omdat de golf alleen van de klok afhangt.
-inline float chase_amount(int ring, uint32_t now) {
-  const uint32_t ring_ms = static_cast<uint32_t>(CHASE_RING_SEC * 1000.0f);
-  const uint32_t period_ms = static_cast<uint32_t>((RING_COUNT + CHASE_TAIL_RINGS + 1.0f) * ring_ms);
-  const float head = static_cast<float>(now % period_ms) / ring_ms;
-  const float distance = head - ring;
-  if (distance < 0.0f) return std::fmax(0.0f, 1.0f + distance);  // de golf komt eraan
-  return std::fmax(0.0f, 1.0f - distance / CHASE_TAIL_RINGS);    // de staart dooft uit
+// Kleur op het regenboogwiel: 0.0 is rood, 1/3 groen, 2/3 blauw en 1.0 weer rood.
+// Rood + groen + blauw is altijd 1, zodat elke kleur evenveel stroom kost.
+inline Rgb rainbow(float hue) {
+  hue = (hue - std::floor(hue)) * 3.0f;
+  const int part = std::min(2, static_cast<int>(hue));
+  const float f = hue - part;
+  if (part == 0) return {1.0f - f, f, 0.0f};
+  if (part == 1) return {0.0f, 1.0f - f, f};
+  return {f, 0.0f, 1.0f - f};
+}
+
+// Een vast "willekeurig" getal van 0.0 tot 1.0 bij elk getal: zo flonkeren alle
+// LEDs anders, zonder dat we per LED iets hoeven te onthouden.
+inline float random01(uint32_t x) {
+  x ^= x >> 16;
+  x *= 0x7feb352dUL;
+  x ^= x >> 15;
+  x *= 0x846ca68bUL;
+  x ^= x >> 16;
+  return (x & 0xFFFF) / 65535.0f;
+}
+
+// Eén onderdeel van de show: de kleur van LED nummer index van een ring.
+// Platen krijgen elk een kwart regenboog verschil, zodat ze niet gelijk zijn.
+inline Rgb show_scene(int scene, int hob, int ring, int index, float t) {
+  const float around = static_cast<float>(index) / RING_SIZES[ring];  // 0.0 - 1.0 rond de ring
+  switch (scene) {
+    case 0:  // Draaikolk: een regenboog draait rond, elke ring een stukje verder
+      return rainbow(around + t * 0.5f + ring * 0.08f + hob * 0.25f);
+
+    case 1:  // Regenboogringen: elke ring een kleur, de kleuren stromen naar buiten
+      return rainbow(t * 0.6f - static_cast<float>(ring) / RING_COUNT + hob * 0.25f);
+
+    case 2: {  // Discoplaten: hele platen in één kleur die op de maat meepulseert
+      const float beat = std::fmod(t, 0.6f) / 0.6f;
+      return scale(rainbow(t * 0.15f + hob * 0.25f), 1.0f - 0.7f * beat);
+    }
+
+    case 3: {  // Confetti: losse LEDs flonkeren op in willekeurige kleuren
+      const uint32_t led_id = hob * 4096u + ring * 256u + index;
+      const float period = 1.2f + random01(led_id) * 0.8f;
+      const float shifted = t / period + random01(led_id + 77777u);
+      const uint32_t flash = static_cast<uint32_t>(shifted);
+      const float phase = shifted - flash;
+      if (phase > 0.4f) return {0.0f, 0.0f, 0.0f};
+      return scale(rainbow(random01(led_id * 31u + flash * 7919u)), std::sin(phase / 0.4f * 3.14159f));
+    }
+
+    default: {  // Vuurwerk: knallen van kleur vanuit het midden, elke keer een andere kleur
+      const float burst_sec = 1.2f;
+      const float shifted = t + hob * 0.3f;
+      const int burst = static_cast<int>(shifted / burst_sec);
+      const float head = std::fmod(shifted, burst_sec) / burst_sec * (RING_COUNT + 2.0f);
+      const float distance = head - ring;
+      const float amount = distance < 0.0f ? 0.0f : std::fmax(0.0f, 1.0f - distance / 2.5f);
+      return scale(rainbow(burst * 0.37f + hob * 0.25f), amount);
+    }
+  }
+}
+
+// De kleur in de show, met aan het eind van elk onderdeel een zachte overgang naar het volgende.
+inline Rgb show_color(int hob, int ring, int index, float t) {
+  const int scene = static_cast<int>(t / SHOW_SCENE_SEC) % SHOW_SCENES;
+  const float scene_t = std::fmod(t, SHOW_SCENE_SEC);
+  const Rgb color = show_scene(scene, hob, ring, index, t);
+  const float blend_start = SHOW_SCENE_SEC - SHOW_BLEND_SEC;
+  if (scene_t <= blend_start) return color;
+  const Rgb next = show_scene((scene + 1) % SHOW_SCENES, hob, ring, index, t);
+  return mix(color, next, (scene_t - blend_start) / SHOW_BLEND_SEC);
 }
 
 // Tekent één kookplaat. Geeft true terug als de knop op nul gezet moet worden,
@@ -187,8 +255,14 @@ inline bool draw_hob(esphome::light::AddressableLight &it, Hob &hob, float click
 
   const float red = 255.0f * allowed_level() * std::fmax(0.0f, std::fmin(1.0f, BRIGHTNESS));
   const float green = red * GREEN_RATIO;
-  const bool chase = all_knobs_open();
   const int full = hobs_full();
+  const bool show = full == HOB_COUNT;
+  const float show_t = seconds_running(show_timer, show, now);
+  const int hob_index = &hob - hobs;
+  // De show mag per LED net zoveel stroom gebruiken als het oranje (rood + groen),
+  // maar geen enkele kleur feller dan MAX_LEVEL, voor de warmte.
+  const float show_total = red + green;
+  const float show_max = 255.0f * MAX_LEVEL;
   const bool is_full = hob.position >= 1.0f;
   const float spiral_t = seconds_running(spiral_timer, full == 2, now);
   const float wave_t = seconds_running(wave_timer, full == 3, now);
@@ -200,9 +274,15 @@ inline bool draw_hob(esphome::light::AddressableLight &it, Hob &hob, float click
   for (int step = 0; step < RING_COUNT; step++) {
     const int ring = DATA_ENTERS_AT_CENTER ? step : RING_COUNT - 1 - step;
     float ring_amount = std::fmax(0.0f, std::fmin(1.0f, hob.rings_lit - ring));
-    if (chase) ring_amount = chase_amount(ring, now);
     if (wave) ring_amount = wave_amount(ring, wave_t);
     for (int i = 0; i < RING_SIZES[ring] && led < it.size(); i++) {
+      if (show) {
+        const Rgb c = show_color(hob_index, ring, i, show_t);
+        it[led++] = esphome::Color(to_channel(std::fmin(show_max, c.r * show_total)),
+                                   to_channel(std::fmin(show_max, c.g * show_total)),
+                                   to_channel(std::fmin(show_max, c.b * show_total)));
+        continue;
+      }
       const float amount = spiral ? spiral_amount(ring, i, spiral_t) : ring_amount;
       it[led++] = esphome::Color(to_channel(red * amount), to_channel(green * amount), 0);
     }
