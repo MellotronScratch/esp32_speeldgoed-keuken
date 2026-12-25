@@ -21,42 +21,71 @@
 <text x="902" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">Kookplaat 4</text>
 <circle cx="1006" cy="108" r="6" fill="#1f2937"/>
 <text x="1020" y="113" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">stip = verbonden; kruisen zonder stip = niet verbonden</text>
-<polyline points="600,190 318,190 318,180 318,630" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="340,224 340,1340 1100,1340" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="600,632 560,632 560,760 340,760" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="760" r="6" fill="#1f2937"/>
-<polyline points="300,180 318,180" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="318" cy="180" r="6" fill="#ea580c"/>
-<polyline points="300,202 530,202 530,258 600,258" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,224 340,224" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="224" r="6" fill="#1f2937"/>
-<polyline points="300,246 430,246 430,394 600,394" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,268 340,268" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="268" r="6" fill="#1f2937"/>
-<polyline points="300,330 318,330" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="318" cy="330" r="6" fill="#ea580c"/>
-<polyline points="300,352 505,352 505,292 600,292" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,374 340,374" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="374" r="6" fill="#1f2937"/>
-<polyline points="300,396 405,396 405,428 600,428" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,418 340,418" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="418" r="6" fill="#1f2937"/>
-<polyline points="300,480 318,480" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="318" cy="480" r="6" fill="#ea580c"/>
-<polyline points="300,502 480,502 480,326 600,326" fill="none" stroke="#7e22ce" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,524 340,524" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="524" r="6" fill="#1f2937"/>
-<polyline points="300,546 380,546 380,462 600,462" fill="none" stroke="#7e22ce" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,568 340,568" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="568" r="6" fill="#1f2937"/>
-<polyline points="300,630 318,630" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="318" cy="630" r="6" fill="#ea580c"/>
-<polyline points="300,652 455,652 455,360 600,360" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,674 340,674" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="674" r="6" fill="#1f2937"/>
-<polyline points="300,696 360,696 360,496 600,496" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="300,718 340,718" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="340" cy="718" r="6" fill="#1f2937"/>
+<polyline points="49,128 49,133" fill="none" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="49,139 49,144" fill="none" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="40,133 58,133" fill="none" stroke="#374151" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="40,139 58,139" fill="none" stroke="#374151" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="68" y="141" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">condensator 100 nF tussen loper en GND, direct op de potmeter</text>
+<polyline points="600,190 362,190 362,180 362,630" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="384,224 384,1340 1100,1340" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="600,632 585,632 585,760 384,760" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="384" cy="760" r="6" fill="#1f2937"/>
+<polyline points="300,180 362,180" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="362" cy="180" r="6" fill="#ea580c"/>
+<polyline points="300,204 560,204 560,258 600,258" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,228 384,228" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="384" cy="228" r="6" fill="#1f2937"/>
+<polyline points="300,252 472,252 472,394 600,394" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,276 384,276" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="384" cy="276" r="6" fill="#1f2937"/>
+<polyline points="330,204 330,213.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="330,219.0 330,228" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="321,213.0 339,213.0" fill="none" stroke="#374151" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="321,219.0 339,219.0" fill="none" stroke="#374151" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="330" cy="204" r="6" fill="#1d4ed8"/>
+<circle cx="330" cy="228" r="6" fill="#1f2937"/>
+<polyline points="300,330 362,330" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="362" cy="330" r="6" fill="#ea580c"/>
+<polyline points="300,354 538,354 538,292 600,292" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,378 384,378" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="384" cy="378" r="6" fill="#1f2937"/>
+<polyline points="300,402 450,402 450,428 600,428" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,426 384,426" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="384" cy="426" r="6" fill="#1f2937"/>
+<polyline points="330,354 330,363.0" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="330,369.0 330,378" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="321,363.0 339,363.0" fill="none" stroke="#374151" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="321,369.0 339,369.0" fill="none" stroke="#374151" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="330" cy="354" r="6" fill="#15803d"/>
+<circle cx="330" cy="378" r="6" fill="#1f2937"/>
+<polyline points="300,480 362,480" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="362" cy="480" r="6" fill="#ea580c"/>
+<polyline points="300,504 516,504 516,326 600,326" fill="none" stroke="#7e22ce" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,528 384,528" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="384" cy="528" r="6" fill="#1f2937"/>
+<polyline points="300,552 428,552 428,462 600,462" fill="none" stroke="#7e22ce" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,576 384,576" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="384" cy="576" r="6" fill="#1f2937"/>
+<polyline points="330,504 330,513.0" fill="none" stroke="#7e22ce" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="330,519.0 330,528" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="321,513.0 339,513.0" fill="none" stroke="#374151" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="321,519.0 339,519.0" fill="none" stroke="#374151" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="330" cy="504" r="6" fill="#7e22ce"/>
+<circle cx="330" cy="528" r="6" fill="#1f2937"/>
+<polyline points="300,630 362,630" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="362" cy="630" r="6" fill="#ea580c"/>
+<polyline points="300,654 494,654 494,360 600,360" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,678 384,678" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="384" cy="678" r="6" fill="#1f2937"/>
+<polyline points="300,702 406,702 406,496 600,496" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,726 384,726" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="384" cy="726" r="6" fill="#1f2937"/>
+<polyline points="330,654 330,663.0" fill="none" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="330,669.0 330,678" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="321,663.0 339,663.0" fill="none" stroke="#374151" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="321,669.0 339,669.0" fill="none" stroke="#374151" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="330" cy="654" r="6" fill="#0e7490"/>
+<circle cx="330" cy="678" r="6" fill="#1f2937"/>
 <polyline points="600,802 575,802 575,1130 1080,1130" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="250,1190 550,1190" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="250,1270 550,1270" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
@@ -178,39 +207,35 @@
 <rect x="90" y="150" width="210" height="140" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
 <text x="104" y="180" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">Potmeter kookplaat 1</text>
 <text x="104" y="200" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">B10K met schakelaar</text>
-<text x="104" y="270" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">100 nF: loper – GND</text>
 <text x="292" y="184" font-size="12" text-anchor="end" fill="#ea580c" font-weight="bold">3V3</text>
-<text x="292" y="206" font-size="12" text-anchor="end" fill="#1d4ed8" font-weight="bold">loper</text>
-<text x="292" y="228" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
-<text x="292" y="250" font-size="12" text-anchor="end" fill="#1d4ed8" font-weight="bold">schakelaar</text>
-<text x="292" y="272" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">schakelaar</text>
+<text x="292" y="208" font-size="12" text-anchor="end" fill="#1d4ed8" font-weight="bold">loper</text>
+<text x="292" y="232" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
+<text x="292" y="256" font-size="12" text-anchor="end" fill="#1d4ed8" font-weight="bold">schakelaar</text>
+<text x="292" y="280" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">schakelaar</text>
 <rect x="90" y="300" width="210" height="140" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
 <text x="104" y="330" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">Potmeter kookplaat 2</text>
 <text x="104" y="350" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">B10K met schakelaar</text>
-<text x="104" y="420" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">100 nF: loper – GND</text>
 <text x="292" y="334" font-size="12" text-anchor="end" fill="#ea580c" font-weight="bold">3V3</text>
-<text x="292" y="356" font-size="12" text-anchor="end" fill="#15803d" font-weight="bold">loper</text>
-<text x="292" y="378" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
-<text x="292" y="400" font-size="12" text-anchor="end" fill="#15803d" font-weight="bold">schakelaar</text>
-<text x="292" y="422" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">schakelaar</text>
+<text x="292" y="358" font-size="12" text-anchor="end" fill="#15803d" font-weight="bold">loper</text>
+<text x="292" y="382" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
+<text x="292" y="406" font-size="12" text-anchor="end" fill="#15803d" font-weight="bold">schakelaar</text>
+<text x="292" y="430" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">schakelaar</text>
 <rect x="90" y="450" width="210" height="140" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
 <text x="104" y="480" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">Potmeter kookplaat 3</text>
 <text x="104" y="500" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">B10K met schakelaar</text>
-<text x="104" y="570" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">100 nF: loper – GND</text>
 <text x="292" y="484" font-size="12" text-anchor="end" fill="#ea580c" font-weight="bold">3V3</text>
-<text x="292" y="506" font-size="12" text-anchor="end" fill="#7e22ce" font-weight="bold">loper</text>
-<text x="292" y="528" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
-<text x="292" y="550" font-size="12" text-anchor="end" fill="#7e22ce" font-weight="bold">schakelaar</text>
-<text x="292" y="572" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">schakelaar</text>
+<text x="292" y="508" font-size="12" text-anchor="end" fill="#7e22ce" font-weight="bold">loper</text>
+<text x="292" y="532" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
+<text x="292" y="556" font-size="12" text-anchor="end" fill="#7e22ce" font-weight="bold">schakelaar</text>
+<text x="292" y="580" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">schakelaar</text>
 <rect x="90" y="600" width="210" height="140" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
 <text x="104" y="630" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">Potmeter kookplaat 4</text>
 <text x="104" y="650" font-size="13" text-anchor="start" fill="#6b7280" font-weight="normal">B10K met schakelaar</text>
-<text x="104" y="720" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">100 nF: loper – GND</text>
 <text x="292" y="634" font-size="12" text-anchor="end" fill="#ea580c" font-weight="bold">3V3</text>
-<text x="292" y="656" font-size="12" text-anchor="end" fill="#0e7490" font-weight="bold">loper</text>
-<text x="292" y="678" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
-<text x="292" y="700" font-size="12" text-anchor="end" fill="#0e7490" font-weight="bold">schakelaar</text>
-<text x="292" y="722" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">schakelaar</text>
+<text x="292" y="658" font-size="12" text-anchor="end" fill="#0e7490" font-weight="bold">loper</text>
+<text x="292" y="682" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">GND</text>
+<text x="292" y="706" font-size="12" text-anchor="end" fill="#0e7490" font-weight="bold">schakelaar</text>
+<text x="292" y="730" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">schakelaar</text>
 <rect x="1130" y="410" width="305" height="170" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
 <text x="1144" y="455" font-size="14" text-anchor="start" fill="#dc2626" font-weight="bold">5V</text>
 <text x="1144" y="500" font-size="14" text-anchor="start" fill="#0e7490" font-weight="bold">DIN</text>
@@ -304,7 +329,7 @@
 <text x="40" y="1400" font-size="16" text-anchor="start" fill="#111827" font-weight="bold">Let op</text>
 <text x="40" y="1426" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Meet eerst of de omvormer 4,9-5,1 V geeft (geel en zwart), vóórdat je de ESP32 en de ringen aansluit.</text>
 <text x="40" y="1450" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Zet de zekering zo dicht mogelijk op de pluspool van de accu. Cut-off: + lang indrukken: 11,5 V; − lang indrukken: 1,3 V.</text>
-<text x="40" y="1474" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Potmeter: de loper is het middelste van de 3 pootjes. Gaat de plaat aan als je dichtdraait? Wissel dan de pootjes 3V3 en GND.</text>
+<text x="40" y="1474" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Potmeter: de loper is het middelste van de 3 pootjes; soldeer de 100 nF direct op de potmeter. Gaat de plaat aan als je dichtdraait? Wissel dan de pootjes 3V3 en GND.</text>
 <text x="40" y="1498" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• De potmeters krijgen 3V3 van de ESP32, nooit 5V. Data gaat naar DIN van de buitenste ring; de laatste DO blijft los.</text>
 <text x="40" y="1522" font-size="14" text-anchor="start" fill="#111827" font-weight="normal">• Zet de hoofdschakelaar uit voordat je de USB-kabel in de ESP32 steekt. Niet getekend: de optionele 74AHCT125 (zie README).</text>
 </svg>
