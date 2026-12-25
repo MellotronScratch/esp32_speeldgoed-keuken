@@ -5,6 +5,9 @@ Vier kookplaten met elk zes WS2812B-ringen (93 LEDs) en een eigen draaiknop: een
 potmeter met schakelaar, net als bij een echt fornuis. Draai je de knop uit de
 nulstand, dan klikt de schakelaar en gaat de plaat aan op de laagste stand. Verder
 draaien zet hem hoger, en de ringen lichten één voor één op, van binnen naar buiten.
+Elke ring heeft zijn eigen warme kleur, van geel in het midden via oranje, rood
+en roze naar paars en blauw aan de buitenkant. De kleuren schuiven langzaam een
+beetje heen en weer en de LEDs flakkeren zachtjes, als kaarsjes.
 Er zijn 12 standen: twee per ring. Dichtdraaien tot de klik zet de plaat uit. Een
 plaat die 30 minuten niet is aangeraakt gaat vanzelf uit, en weer aan zodra iemand
 aan de knop draait. De firmware is ESPHome en werkt ook zonder wifi.
@@ -189,7 +192,7 @@ Wordt het board niet herkend, installeer dan de driver voor de USB-chip (CP2102 
 | Bereik van de knop | `POT_START_V`, `POT_FULL_V` en `POT_HYSTERESIS` in [hob_effect.h](esphome/hob_effect.h) |
 | Helderheid | `BRIGHTNESS` (0.0 - 1.0) in [hob_effect.h](esphome/hob_effect.h) |
 | Tempo van de ringen, automatisch uit, stroomgrens | Bovenaan [hob_effect.h](esphome/hob_effect.h) |
-| Kleur | `GREEN_RATIO` in [hob_effect.h](esphome/hob_effect.h) |
+| Kleuren van de ringen, flakkeren | `RING_HUES`, `HUE_DRIFT`, `HUE_DRIFT_SEC` en `FLICKER` in [hob_effect.h](esphome/hob_effect.h) |
 | Spiraal (2 platen vol) | `SPIRAL_SPIN_SEC`, `SPIRAL_TAIL_LEDS`, `SPIRAL_FILL_SEC` en `SPIRAL_HOLD_SEC` in [hob_effect.h](esphome/hob_effect.h) |
 | Golf (3 platen vol) | `WAVE_RING_SEC` en `WAVE_TAIL_RINGS` in [hob_effect.h](esphome/hob_effect.h) |
 | Feestshow (4 platen vol) | `SHOW_SCENE_SEC` en `SHOW_BLEND_SEC` in [hob_effect.h](esphome/hob_effect.h); de onderdelen zelf staan in `show_scene` |
